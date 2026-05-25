@@ -1,0 +1,57 @@
+.profile_info_block {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  max-width: 320px;
+
+  label {
+    display: flex;
+    flex-direction: column;
+    font-weight: 600;
+    font-size: 14px;
+
+    input {
+      margin-top: 4px;
+      padding: 6px 8px;
+      font-size: 14px;
+      border-radius: 6px;
+      border: 1px solid #ccc;
+    }
+  }
+
+  button {
+    margin-top: 8px;
+    padding: 8px 12px;
+    font-weight: 600;
+    cursor: pointer;
+    border-radius: 6px;
+    border: none;
+    background-color: #1a73e8;
+    color: white;
+    transition: background-color 0.2s ease;
+
+    &:disabled {
+      opacity: 0.6;
+      cursor: not-allowed;
+    }
+
+    &:hover:not(:disabled) {
+      background-color: #0c47b7;
+    }
+  }
+
+  .error {
+    color: #dc3545;
+    font-size: 13px;
+  }
+}
+
+.owner_info {
+  margin-bottom: 40px;
+}
+
+.responsiveTableWrapper {
+  width: 100%;
+  overflow-x: auto;
+  -webkit-overflow-scrolling: touch;
+}

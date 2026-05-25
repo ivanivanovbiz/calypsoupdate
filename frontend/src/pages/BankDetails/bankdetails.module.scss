@@ -1,0 +1,153 @@
+.header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 26px;
+}
+
+.title {
+    font-size: 24px;
+    font-weight: bold;
+}
+
+.buttons {
+    display: flex;
+    gap: 12px;
+}
+
+.addAccount {
+    background-color: #006674;
+    color: white;
+    border: none;
+    font-weight: 500;
+    font-size: 1.25rem;
+    padding: 15px 25px;
+    border-radius: 1000px;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
+
+.addCard {
+    background-color: #F09700;
+    color: white;
+    font-size: 1.25rem;
+    border: none;
+    font-weight: 500;
+    padding: 15px 25px;
+    border-radius: 1000px;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
+
+.icon {
+    width: 26px;
+    height: 26px;
+    vertical-align: middle;
+}
+
+.filters {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 16px;
+    flex-wrap: wrap;
+}
+
+.leftFilters,
+.rightFilters {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+}
+
+.filter {
+    width: 100%;
+    max-width: 149px;
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    border: 1px solid #C9C9C9;
+    padding: 15px 16px;
+    border-radius: 9999px;
+    font-size: 1.25rem;
+    color: #4B5563;
+    cursor: pointer;
+    transition: 0.3s;
+}
+
+.filter:hover {
+    background-color: #f9fafb;
+    border-color: #cbd5e0;
+}
+
+.filterIcon {
+    width: 21px;
+    height: 21px;
+}
+
+.select {
+    padding: 8px 16px;
+    border: 1px solid #D1D5DB;
+    border-radius: 9999px;
+    font-size: 14px;
+    color: #4B5563;
+    cursor: pointer;
+    transition: 0.3s;
+}
+
+.select:hover {
+    background-color: #f9fafb;
+    border-color: #cbd5e0;
+}
+
+.filterTextBtn {
+    background: none;
+    border: none;
+    padding: 8px 16px;
+    font-size: 1.25rem;
+    color: #949494;
+    cursor: pointer;
+    transition: color 0.3s;
+
+    &:hover {
+        color: #6B7280;
+    }
+}
+
+.cardsContainer {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(320px, 1fr));
+    gap: 20px;
+}
+
+.pagination {
+    margin-top: 20px;
+    display: flex;
+    gap: 16px;
+}
+
+/* Общий класс для текста на кнопках */
+.buttonText {
+  display: inline; // десктоп
+}
+
+/* Мобильная версия */
+@media (max-width: 600px) {
+  .buttonText {
+    display: none;         // скрываем подпись
+  }
+
+  /* Выравниваем и делаем кнопки компактнее */
+  .addAccount,
+  .addCard {
+    padding: 15px;         // убираем боковой отступ, оставляем круг
+    justify-content: center;
+  }
+}
+@media (max-width: 600px) {
+  .cardsContainer {
+    display: none;
+  }
+}

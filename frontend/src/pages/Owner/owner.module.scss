@@ -1,0 +1,29 @@
+.owner{
+    // max-width: 1245px;
+    margin: 0 auto;
+}
+
+.dateRange{
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    margin-bottom: 30px;
+
+    @media (max-width: 768px) {
+        flex-direction: column;
+        align-items: stretch; // Full width children
+        gap: 15px;
+        
+        input {
+            width: 100%;
+        }
+
+        span {
+            display: none; // Hide the dash separator
+        }
+
+        :global(.ant-btn) { // Assuming Refresh button is Antd Button
+            width: 100%;
+        }
+    }
+}

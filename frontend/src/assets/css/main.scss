@@ -1,0 +1,177 @@
+@use "./normalize.scss";
+@use "./variables.scss";
+@import url("https://fonts.googleapis.com/css2?family=Inter:ital,opsz,wght@0,14..32,100..900;1,14..32,100..900&display=swap");
+
+:root {
+  --bg-color: #{$light_bg};
+  --text-color: #{$dark_blue};
+  --default-bg: #{$white};
+  --border:#{$light_gray};
+  --text-color2:#{$dark_gray};
+
+  // ---------
+  --white:#{$white};
+  --dark_cyan:#{$dark_cyan};
+  --dark_blue:#{$dark_blue};
+  --dark:#{dark};
+  --yellow:#{$yellow};
+  --red:#{$red};
+  --light_bg:#{$light_bg};
+  --light_gray:#{$light_gray};
+  --dark_gray:#{$dark_gray};
+  --gray:#{$gray};
+}
+
+[data-theme="dark"] {
+  --bg-color: #{$dark_blue};
+  --text-color: #{$white};
+  --default-bg: #{$dark_blue};
+  --border:#{$dark_blue};
+  --text-color2:#{$gray};
+}
+body {
+  background-color: var(--bg-color);
+}
+* {
+  padding: 0;
+  margin: 0;
+  box-sizing: border-box;
+  font-family: "Inter";
+}
+
+.app-antd-modal {
+  .ant-modal-content {
+    border-radius: 12px;
+    padding: 24px;
+  }
+
+  .ant-modal-title {
+    color: var(--text-color);
+    font-size: 20px;
+    font-weight: 700;
+  }
+
+  .ant-divider {
+    margin: 16px 0 20px;
+    border-color: var(--border);
+  }
+
+  .ant-form-item {
+    margin-bottom: 18px;
+  }
+
+  .ant-form-item-label > label {
+    color: var(--text-color);
+    font-size: 14px;
+    font-weight: 600;
+  }
+
+  .ant-input,
+  .ant-input-password,
+  .ant-input-number,
+  .ant-select-single .ant-select-selector,
+  .ant-select-multiple .ant-select-selector {
+    min-height: 44px;
+    border-color: var(--border);
+    border-radius: 8px;
+    font-size: 14px;
+  }
+
+  .ant-input-number {
+    width: 100%;
+  }
+
+  .ant-input-number-input,
+  .ant-select-single .ant-select-selector .ant-select-selection-item,
+  .ant-select-single .ant-select-selector .ant-select-selection-placeholder {
+    line-height: 42px;
+  }
+
+  textarea.ant-input {
+    min-height: 120px;
+  }
+
+  .ant-input:hover,
+  .ant-input-password:hover,
+  .ant-input-number:hover,
+  .ant-select-selector:hover {
+    border-color: var(--yellow);
+  }
+
+  .ant-input:focus,
+  .ant-input-focused,
+  .ant-input-password:focus-within,
+  .ant-input-number-focused,
+  .ant-select-focused .ant-select-selector {
+    border-color: var(--yellow) !important;
+    box-shadow: 0 0 0 2px rgba(240, 151, 0, 0.14);
+  }
+
+  .ant-btn {
+    min-height: 40px;
+    border-radius: 8px;
+    font-weight: 600;
+  }
+
+  .ant-btn-primary:not(.ant-btn-dangerous) {
+    background: var(--yellow);
+    border-color: var(--yellow);
+    color: #fff;
+  }
+
+  .ant-btn-primary:not(.ant-btn-dangerous):hover {
+    background: #d98600 !important;
+    border-color: #d98600 !important;
+  }
+
+  .ant-switch.ant-switch-checked {
+    background: var(--yellow);
+  }
+}
+
+.merchant-create-payment-modal {
+  .ant-modal-content {
+    border-radius: 16px;
+  }
+
+  .ant-modal-footer {
+    display: flex;
+    justify-content: flex-end;
+    gap: 10px;
+    margin-top: 22px;
+  }
+
+  .ant-modal-footer .ant-btn {
+    min-width: 104px;
+    height: 42px;
+    padding: 0 18px;
+    border-radius: 10px;
+    font-size: 14px;
+    font-weight: 700;
+    box-shadow: none;
+  }
+
+  .ant-modal-footer .ant-btn-default {
+    border-color: rgba(15, 23, 42, 0.14);
+    background: #fff;
+    color: #172033;
+  }
+
+  .ant-modal-footer .ant-btn-default:hover {
+    border-color: #c59a43 !important;
+    color: #172033 !important;
+    background: rgba(197, 154, 67, 0.08) !important;
+  }
+
+  .ant-modal-footer .ant-btn-primary {
+    border-color: #101927;
+    background: #101927;
+    color: #fff;
+  }
+
+  .ant-modal-footer .ant-btn-primary:hover {
+    border-color: #c59a43 !important;
+    background: #c59a43 !important;
+    color: #101927 !important;
+  }
+}

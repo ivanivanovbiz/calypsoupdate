@@ -1,0 +1,99 @@
+/* src/components/AddIp/AddIp.module.scss */
+
+.addIpContainer {
+  padding: 10px; // Уменьшенный паддинг
+  // max-width: 300px; // Можно ограничить ширину, если нужно для модалки
+  // margin: 0 auto; // Центрирование
+  background-color: #f9f9f9;
+  border: 1px solid #e0e0e0;
+  border-radius: 6px;
+  font-family: Arial, sans-serif;
+  font-size: 14px; // Общий уменьшенный размер шрифта
+}
+
+.title {
+  font-size: 16px; // Немного уменьшенный заголовок
+  color: #333;
+  margin-bottom: 15px;
+  text-align: center;
+}
+
+.section {
+  margin-bottom: 15px; // Уменьшенный отступ между секциями
+}
+
+.label {
+  font-size: 13px; // Уменьшенный размер текста
+  color: #555;
+  margin-bottom: 5px;
+  font-weight: bold;
+}
+
+.inputGroup {
+  display: flex; // Делаем поля и кнопки в одну строку
+  gap: 8px; // Небольшой отступ между элементами
+  align-items: center;
+}
+
+.miniInputField,
+.miniSelectField {
+  flex-grow: 1; // Поле ввода и селект займут доступное пространство
+  padding: 6px 8px; // Уменьшенный паддинг
+  border: 1px solid #ccc;
+  border-radius: 4px;
+  font-size: 13px; // Уменьшенный размер шрифта
+  box-sizing: border-box; // Включаем паддинг и границу в ширину
+  height: 32px; // Фиксированная высота для выравнивания
+}
+
+.miniButton {
+  padding: 6px 10px; // Уменьшенный паддинг
+  background-color: #007bff;
+  color: white;
+  border: none;
+  border-radius: 4px;
+  cursor: pointer;
+  font-size: 13px; // Уменьшенный размер шрифта
+  white-space: nowrap; // Предотвращает перенос текста кнопки
+
+  &:hover {
+    background-color: #0056b3;
+  }
+  &:disabled {
+    background-color: #cccccc;
+    cursor: not-allowed;
+  }
+}
+
+.divider {
+  border: 0;
+  height: 1px;
+  background: #e0e0e0;
+  margin: 15px 0; // Уменьшенный отступ для разделителя
+}
+
+.infoText {
+  font-size: 13px;
+  color: #666;
+  text-align: center;
+  padding: 5px 0;
+}
+
+.errorMessage {
+  color: #d9534f; // Красный цвет для ошибок
+  font-size: 12px;
+  margin-top: 5px;
+  text-align: left;
+}
+
+.noIpMessage {
+  font-style: italic;
+  color: #888;
+  font-size: 13px;
+  text-align: center;
+  margin-top: 10px;
+}
+
+.errorText {
+  color: #d9534f; // Отдельный класс для текста ошибок
+}

@@ -1,0 +1,75 @@
+.stats {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 30px;
+  justify-content: space-between;
+  margin-bottom: 30px;
+
+  /* 📱 Мобилки */
+  @media (max-width: 600px) {
+    flex-direction: column;   // кладём карточки вертикально
+    gap: 16px;                // чуть меньше расстояние
+  }
+}
+
+.card {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  background: #f8f8f8;
+  border-radius: 20px;
+  padding: 30px;
+  width: 48.2%;
+
+  /* 📱 Мобилки */
+  @media (max-width: 600px) {
+    width: 100%;             // во всю ширину экрана
+    padding: 18px 20px;      // компактнее внутренний отступ
+    border-radius: 16px;     // чуть менее «пухлые» углы
+  }
+}
+
+.label {
+  color: #7a7a7a;
+  font-size: 18px;
+  margin-bottom: 10px;
+
+  @media (max-width: 600px) {
+    font-size: 15px;          // уменьшаем подпись
+    margin-bottom: 6px;
+  }
+}
+
+.value {
+  color: #081c3a;
+  font-size: 32px;
+  font-weight: 500;
+
+  @media (max-width: 600px) {
+    font-size: 24px;          // уменьшаем цифры
+  }
+}
+
+.iconWrapper {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 50%;
+  width: 50px;
+  height: 50px;
+
+  @media (max-width: 768px) {
+    width: 42px;             // компактнее иконка
+    height: 42px;
+  }
+
+  svg, img {
+    width: 60%;              // чтобы SVG/IMG масштабировались
+    height: auto;
+  }
+}
+
+.turnover  { background-color: #eabf63; }
+.income    { background-color: #7ecb5e; }
+.balance   { background-color: #eabf63; }
+.deal      { background-color: #e27b6f; }

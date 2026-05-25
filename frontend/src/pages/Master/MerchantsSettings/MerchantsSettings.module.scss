@@ -1,0 +1,179 @@
+/* MerchantsSettings.module.scss */
+
+/* ---------- layout ---------- */
+.wrapper {
+  padding: 24px;
+  font-family: "Inter", sans-serif; /* Keep existing font-family */
+  
+  @media (max-width: 768px) {
+    padding: 16px;
+  }
+}
+
+.header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 32px;
+
+  @media (max-width: 768px) {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 16px;
+
+    > div { /* Buttons container */
+      width: 100%;
+      flex-direction: column;
+      
+      button {
+        width: 100% !important;
+      }
+    }
+  }
+}
+
+.headerActions {
+  display: flex;
+  justify-content: flex-end;
+  gap: 12px;
+  flex-wrap: wrap;
+
+  button {
+    width: auto;
+    min-width: 150px;
+    padding: 0 28px;
+  }
+}
+
+/* ---------- PrimaryTable tweaks ---------- */
+.actionRow {
+  display: flex;
+  gap: 8px;
+
+  button {
+    white-space: nowrap;
+  }
+}
+
+.tableSection {
+  margin-top: 28px;
+
+  h3 {
+    margin: 0 0 14px;
+    color: #111827;
+    font-size: 22px;
+    font-weight: 800;
+  }
+}
+
+/* ---------- modal backdrop ---------- */
+.modalOverlay {
+  position: fixed;
+  inset: 0;
+  background: rgba(0, 0, 0, 0.45);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 1000;
+  animation: fadeIn 0.25s ease-out;
+}
+
+/* ---------- базовая модалка ---------- */
+.modal,
+.modalLarge {
+  background: #fff;
+  max-height: 90vh;
+  overflow-y: auto;
+  border-radius: 20px;
+  padding: 32px;
+  width: 100%;
+  max-width: 420px;
+  box-shadow: 0 12px 40px rgba(0, 0, 0, 0.12);
+  animation: scaleIn 0.25s ease-out;
+
+  h3 {
+    margin: 0 0 24px;
+    font-size: 22px;
+    font-weight: 600;
+    color: #182030;
+  }
+
+  input {
+    width: 100%;
+    margin-bottom: 16px;
+    padding: 10px 14px;
+    font-size: 14px;
+    border: 1px solid #d1d5db;
+    border-radius: 8px;
+
+    &:last-of-type {
+      margin-bottom: 0;
+    }
+  }
+}
+
+/* широкая модалка для токенов */
+.modalLarge {
+  max-width: 640px;
+}
+
+/* ---------- кнопки внизу модалки ---------- */
+.modalBtns {
+  display: flex;
+  justify-content: flex-end;
+  gap: 12px;
+  margin-top: 24px;
+}
+
+/* ---------- чек-боксы с scope-ами ---------- */
+.scopeGrid {
+  display: flex;
+  gap: 16px;
+  flex-wrap: wrap;
+  margin-bottom: 12px;
+
+  label {
+    display: flex;
+    align-items: center;
+    gap: 4px;
+    font-size: 14px;
+  }
+}
+
+/* ---------- таблица токенов ---------- */
+.tokenTable {
+  width: 100%;
+  border-collapse: collapse;
+  margin-bottom: 24px;
+  font-size: 14px;
+
+  th,
+  td {
+    padding: 10px 12px;
+    border-bottom: 1px solid #e5e7eb;
+  }
+
+  th {
+    background: #f9fafb;
+    text-align: left;
+    font-weight: 500;
+    color: #374151;
+  }
+
+  td:last-child {
+    width: 1%;
+    white-space: nowrap;
+    text-align: right;
+  }
+}
+
+/* ---------- animations ---------- */
+@keyframes fadeIn {
+  from { opacity: 0; }
+  to   { opacity: 1; }
+}
+
+@keyframes scaleIn {
+  from { opacity: 0; transform: scale(0.9); }
+  to   { opacity: 1; transform: scale(1); }
+}

@@ -1,0 +1,9 @@
+services:
+  web:
+    build: .
+    volumes:
+      - .:/backend
+    ports:
+      - "8000:8000"
+    environment:
+      - DEBUG=1

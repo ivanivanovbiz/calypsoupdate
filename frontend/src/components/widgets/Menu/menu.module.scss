@@ -1,0 +1,212 @@
+.menu {
+  // width: 310px;
+  background-color: $white;
+  padding: 15px;
+  border-radius: 20px;
+
+  ul {
+    display: flex;
+    flex-direction: column;
+    gap: 15px;
+    list-style: none;
+    padding: 0;
+    margin: 0;
+  }
+
+  li {
+    height: 55px;
+    display: flex;
+    align-items: center;
+    padding-left: 0;
+    border-radius: 1000px;
+    transition: 0.3s;
+    cursor: pointer;
+
+    a {
+      width: 100%;
+      height: 100%;
+      font-size: 18px;
+      font-weight: 500;
+      color: $dark_blue;
+      display: flex;
+      // justify-content: center;
+      align-items: center;
+      gap: 15px;
+      text-decoration: none;
+      padding: 0 15px;
+
+      img {
+        width: 26px;
+        height: 26px;
+        flex: 0 0 26px;
+        object-fit: contain;
+        display: block;
+      }
+
+      .label {
+        line-height: 1;
+      }
+    }
+  }
+
+  li:hover {
+    background-color: #e4e4e4;
+  }
+
+  // Курсы валют — скрыты по умолчанию
+  .mobileRates {
+    display: none;
+  }
+
+  @media (max-width: 768px) {
+    position: fixed;
+    top: 0;
+    left: 0;
+    height: 100vh;
+    width: 250px;
+    padding: 40px 20px;
+    background-color: $white;
+    border-radius: 0 20px 20px 0;
+    box-shadow: 2px 0 8px rgba(0, 0, 0, 0.1);
+    transform: translateX(-100%);
+    transition: transform 0.3s ease;
+    z-index: 1000;
+
+    &.open {
+      transform: translateX(0);
+    }
+
+    .mobileRates {
+      display: block;
+      margin-top: 30px;
+      padding-top: 15px;
+      border-top: 1px solid #ddd;
+      color: $dark_blue;
+      font-size: 16px;
+
+      h4 {
+        margin-bottom: 10px;
+        font-weight: 600;
+      }
+
+      p {
+        margin: 5px 0;
+
+        strong {
+          font-weight: 700;
+        }
+      }
+    }
+  }
+}
+
+.burger {
+  display: none;
+  position: fixed;
+  top: 20px;
+  left: 20px;
+  width: 30px;
+  height: 25px;
+  flex-direction: column;
+  justify-content: space-between;
+  cursor: pointer;
+  z-index: 1100;
+  background: transparent;
+  border: none;
+  padding: 0;
+
+  @media (max-width: 768px) {
+    display: flex;
+  }
+}
+
+.burgerLine,
+.burgerLineActive {
+  width: 100%;
+  height: 3px;
+  background-color: $dark_blue;
+  border-radius: 2px;
+  transition: all 0.3s ease;
+}
+
+.burgerLineActive:nth-child(1) {
+  transform: rotate(45deg) translate(5px, 5px);
+}
+
+.burgerLineActive:nth-child(2) {
+  opacity: 0;
+}
+
+.burgerLineActive:nth-child(3) {
+  transform: rotate(-45deg) translate(6px, -6px);
+}
+.menu a{
+  justify-content: start;
+}
+.menu.collapsed a{
+  justify-content: center;
+}
+
+
+/* ——— компактный режим сайдбара ——— */
+.menu.collapsed {
+  width: 80px;               /* было 310px */
+  padding: 15px 10px;        /* поменьше внутренние отступы */
+  transition: width 0.2s ease, padding 0.2s ease;
+
+  ul {
+    gap: 10px;
+  }
+
+  li {
+    padding-left: 0;         /* центрируем содержимое */
+    justify-content: center;
+
+    a {
+      gap: 0;                /* убираем зазор между иконкой и текстом */
+      padding: 0;
+      justify-content: center;
+    }
+
+    /* скрываем подписи, оставляем только иконку */
+    a span {
+      display: none;
+    }
+
+    /* иконки делаем фиксированного размера и центрируем */
+    a img {
+      width: 22px;
+      height: 22px;
+      flex: 0 0 22px;
+      display: block;
+    }
+  }
+}
+
+/* В компактном режиме при наведении фон оставим как есть */
+.menu.collapsed li:hover {
+  background-color: #e4e4e4;
+}
+
+/* На мобилке «узкий» режим не нужен — меню выезжает поверх */
+@media (max-width: 768px) {
+  .menu.collapsed {
+    width: 250px;            /* совпадает с твоим off-canvas */
+    padding: 40px 20px;
+
+    /* показываем подписи обратно для удобства в мобильном меню */
+    li a span {
+      display: inline;
+      margin-left: 10px;
+    }
+
+    li {
+      justify-content: flex-start;
+      padding-left: 15px;
+    }
+
+    li a {
+      gap: 15px;
+    }
+  }
+}

@@ -1,0 +1,136 @@
+.wrapper {
+  position: relative;
+  display: inline-block;
+  gap: 20px;
+}
+
+.toggleButton {
+  border: 1px solid #ccc;
+  border-radius: 999px;
+  padding: 15px 16px;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  cursor: pointer;
+  font-size: 20px;
+  color: #949494;
+  background-color: #f2f2f2;
+  transition: border-color 0.3s ease;
+
+  &:hover {
+    border-color: #ffa500;
+  }
+
+  img {
+    width: 26px;
+    height: 26px;
+  }
+}
+
+.dropdown {
+  position: absolute;
+  top: 110%;
+  left: 0;
+  background: #f2f2f2;
+  border: 1px solid #dcdcdc;
+  border-radius: 20px;
+  width: 323px;
+  height: 156px;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.08);
+  padding: 15px;
+  z-index: 10;
+  font-size: 14px;
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.option {
+  font-size: 20px;
+  cursor: pointer;
+  display: flex;
+
+  &:hover {
+    color: #000;
+  }
+}
+
+.option1 {
+  display: flex;
+  justify-content: space-between;
+  font-size: 20px;
+  cursor: pointer;
+  margin-top: 15px;
+
+  &:hover {
+    color: #000;
+  }
+}
+
+.buttons {
+  display: flex;
+  justify-content: space-between;
+  margin-top: 10px;
+  gap: 5px;
+}
+
+.reset {
+  width: 100%;
+  height: 52px;
+  max-width: 149px;
+  border: 1px solid #ccc;
+  color: #333;
+  padding: 15px 16px;
+  border-radius: 1000px;
+  cursor: pointer;
+  font-size: 1.25rem;
+  background-color: #f2f2f2;
+  transition: background-color 0.3s ease, color 0.3s ease;
+
+  &:hover {
+    background-color: #e6e6e6;
+  }
+}
+
+.apply {
+  width: 100%;
+  max-width: 149px;
+  height: 52px;
+  background: #ffa500;
+  border: none;
+  color: white;
+  padding: 6px 12px;
+  border-radius: 1000px;
+  cursor: pointer;
+  font-size: 1.25rem;
+  transition: background-color 0.5s ease;
+
+  &:hover {
+    background-color: #945d00;
+  }
+}
+
+.swipedown {
+  width: 24px;
+  height: 24px;
+}
+
+.calendarPopup {
+  position: absolute;
+  z-index: 1000;
+  background: transparent; /* прозрачный фон для контейнера */
+  padding: 0;
+  user-select: none;
+  box-shadow: none; /* убрать тень контейнера */
+  width: auto;
+  height: auto;
+}
+
+/* Для react-datepicker — стилизуем сам календарь */
+.react-datepicker {
+  background: white !important;
+  border-radius: 16px;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
+  padding: 12px;
+  user-select: text;
+}

@@ -1,0 +1,97 @@
+.header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 16px; // на случай если нужно расстояние
+    flex-wrap: wrap;
+}
+
+.hideOnMobile {
+    width: 100%;
+    max-width: 253px;
+    height: 55px;
+    border-radius: 1000px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background-color: #F09700;
+    color: var(--default-bg);
+    gap: 15px;
+    border: none;
+
+    @media (max-width: 768px) {
+        // display: none; // Не скрывать! 
+        width: 56px;
+        padding: 0;
+        gap: 0;
+        
+        span {
+             display: none; // Скрыть текст, оставить иконку
+        }
+    }
+}
+
+.roleTabs {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    margin: 18px 0 14px;
+    flex-wrap: wrap;
+}
+
+.roleTab {
+    height: 38px;
+    padding: 0 18px;
+    border: 1px solid #d9dde5;
+    border-radius: 10px;
+    background: #fff;
+    color: var(--text-color);
+    font-weight: 600;
+    cursor: pointer;
+}
+
+.roleTabActive {
+    border-color: #F09700;
+    background: #F09700;
+    color: #fff;
+}
+
+
+.employees_success {
+    position: fixed;
+    top: 50%;
+    left: 50%;
+    width: 100%;
+    height: 100%;
+    transform: translate(-50%, -50%);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    @media (max-width: 768px) {
+        // display: none; // Не скрывать смену пароля
+        width: 90%;
+    }
+
+    &_content {
+        width: 300px;
+        height: 110px;
+        border-radius: 10px;
+        background: white;
+        padding: 30px 20px;
+        position: relative;
+        border: 1px solid black;
+    }
+
+    &_close {
+        position: absolute;
+        top: 9px;
+        right: 9px;
+    }
+
+    span {
+        background: rgb(173, 173, 173);
+        padding: 5px;
+        border-radius: 4px;
+    }
+}

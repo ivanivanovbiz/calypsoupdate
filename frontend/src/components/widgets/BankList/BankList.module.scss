@@ -1,0 +1,74 @@
+.bankListContainer {
+  width: 100%;
+  max-width: 360px;
+
+  border-radius: 16px;
+  font-family: sans-serif;
+  box-sizing: border-box;
+}
+
+.title {
+  font-size: 20px;
+  font-weight: 600;
+  margin-bottom: 16px;
+}
+
+.bankList {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+}
+
+.bankItem {
+  margin-bottom: 10px;
+}
+
+.bankLabel {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+
+  width: 100%;
+  box-sizing: border-box;
+
+  padding: 6px 8px;
+  border-radius: 8px;
+  cursor: pointer;
+  transition: background 0.2s;
+
+  &:hover {
+    background-color: #f5f5f5;
+  }
+}
+
+.checkbox {
+  width: 18px;
+  height: 18px;
+  flex-shrink: 0;
+  cursor: pointer;
+}
+
+.bankLogo {
+  width: 24px;
+  height: 24px;
+  flex-shrink: 0;
+  object-fit: contain;
+}
+
+.bankName {
+  font-size: 16px;
+  font-weight: 500;
+  color: #222;
+
+  flex: 1;
+  min-width: 0;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+@media (max-width: 340px) {
+  .bankName {
+    font-size: 14px;
+  }
+}

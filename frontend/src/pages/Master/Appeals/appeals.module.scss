@@ -1,0 +1,136 @@
+/* _modal.module.scss или appeals.module.scss */
+
+.modalOverlay {
+  position: fixed; /* Фиксированное позиционирование относительно окна просмотра */
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background-color: rgba(0, 0, 0, 0.6); /* Полупрозрачный чёрный фон */
+  display: flex;
+  justify-content: center; /* Центрирование содержимого по горизонтали */
+  align-items: center; /* Центрирование содержимого по вертикали */
+  z-index: 1000; /* Убедитесь, что модальное окно находится поверх всех элементов */
+  backdrop-filter: blur(5px); /* Небольшое размытие фона для современного вида */
+}
+
+.modalContent {
+  background-color: #ffffff; /* Белый фон для содержимого модалки */
+  padding: 30px;
+  border-radius: 10px; /* Скруглённые углы */
+  box-shadow: 0 8px 25px rgba(0, 0, 0, 0.2); /* Красивая тень */
+  min-width: 450px; /* Минимальная ширина */
+  max-width: 90%; /* Максимальная ширина, чтобы не выходить за границы экрана на маленьких устройствах */
+  max-height: 90%; /* Максимальная высота */
+  overflow-y: auto; /* Добавляет прокрутку, если контент не помещается */
+
+  @media (max-width: 768px) {
+    min-width: 90vw;
+    padding: 20px;
+  }
+  transform: scale(0.95); /* Немного уменьшаем для эффекта появления */
+  animation: modalFadeIn 0.3s ease-out forwards; /* Анимация появления */
+
+  h3 {
+    margin-top: 0;
+    margin-bottom: 25px;
+    font-size: 24px;
+    color: #333333;
+    text-align: center;
+    border-bottom: 1px solid #eeeeee; /* Линия под заголовком */
+    padding-bottom: 15px;
+  }
+}
+
+.modalForm {
+  display: flex;
+  flex-direction: column;
+  gap: 15px; /* Промежуток между элементами формы */
+
+  p {
+    margin-bottom: 10px;
+    font-size: 15px;
+    color: #666666;
+    text-align: center;
+  }
+
+  label {
+    display: flex; /* Делаем label и input в одной строке, но с отступами */
+    flex-direction: column; /* Элементы внутри label располагаем в колонку */
+    font-weight: 600;
+    color: #444444;
+    font-size: 14px;
+
+    /* Стили для ваших PrimaryInput и Select */
+    :global(.primaryInput), /* Используем :global для доступа к классам из других модулей */
+    select {
+      width: 100%;
+      padding: 10px 12px;
+      margin-top: 8px; /* Отступ сверху от текста лейбла */
+      border: 1px solid #dddddd;
+      border-radius: 6px;
+      font-size: 16px;
+      box-sizing: border-box; /* Важно для корректного расчета padding и border */
+      transition: border-color 0.2s ease-in-out, box-shadow 0.2s ease-in-out;
+
+      &:focus {
+        outline: none;
+        border-color: #007bff; /* Цвет рамки при фокусе */
+        box-shadow: 0 0 0 3px rgba(0, 123, 255, 0.25); /* Небольшая тень при фокусе */
+      }
+    }
+  }
+}
+
+.modalActions {
+  display: flex;
+  justify-content: flex-end; /* Кнопки справа */
+  gap: 15px; /* Промежуток между кнопками */
+  margin-top: 30px; /* Отступ сверху от формы */
+
+  /* Стили для ваших PrimaryButton, если они не заданы глобально */
+  :global(.primaryButton) { /* Используем :global для доступа к классам из других модулей */
+    padding: 10px 20px;
+    font-size: 16px;
+    border-radius: 6px;
+    cursor: pointer;
+    transition: background-color 0.2s ease-in-out, opacity 0.2s ease-in-out;
+
+    &:disabled {
+      opacity: 0.7;
+      cursor: not-allowed;
+    }
+
+    /* Пример для кнопки отмены (если у нее есть отдельный класс или стили) */
+    &[style*="margin-left"] { /* Если вы применяете inline style margin-left */
+      background-color: #6c757d; /* Серый цвет для кнопки отмены */
+      color: white;
+      border: 1px solid #6c757d;
+
+      &:hover:not(:disabled) {
+        background-color: #5a6268;
+      }
+    }
+
+    /* Пример для кнопки удаления */
+    &[style*="background-color: red"] {
+      border: 1px solid red;
+      &:hover:not(:disabled) {
+        background-color: darken(red, 10%);
+      }
+    }
+  }
+}
+
+
+/* Анимация появления модального окна */
+@keyframes modalFadeIn {
+  from {
+    opacity: 0;
+    transform: scale(0.95) translateY(20px);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1) translateY(0);
+  }
+}

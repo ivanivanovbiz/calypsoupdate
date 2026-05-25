@@ -1,0 +1,35 @@
+.primaryCheckbox {
+  display: inline-flex;
+  align-items: center;
+  cursor: pointer;
+  user-select: none;
+  font-size: 16px;
+  gap: 8px;
+  color: var(--text-color2);
+  margin-bottom: 30px;
+  input {
+    display: none;
+  }
+
+  .checkmark {
+    width: 23px;
+    height: 23px;
+    border: 2px solid var(--border);
+    border-radius: 2px;
+    position: relative;
+    background-color: transparent;
+    transition: all 0.2s ease;
+  }
+
+  input:checked + .checkmark::after {
+    content: "";
+    position: absolute;
+    left: 7px;
+    top: 2px;
+    width: 5px;
+    height: 10px;
+    border: solid #333;
+    border-width: 0 2px 2px 0;
+    transform: rotate(45deg);
+  }
+}

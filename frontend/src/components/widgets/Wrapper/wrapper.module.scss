@@ -1,0 +1,34 @@
+.main{
+    display: flex;
+}
+
+.wrapper{
+    // max-width: 1245px;
+    margin: 0 auto;
+    padding: 0 40px;
+}
+
+.content{
+    padding: 30px;
+    width: 100%;
+}
+
+.overlay {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100vw;
+    height: 100vh;
+    background: rgba(0, 0, 0, 0.5);
+    z-index: 99; // below sidebar (100) but above everything else
+}
+
+@media (max-width: 768px) {
+    .wrapper {
+        padding: 0 16px;
+    }
+    .content {
+        padding: 20px 0;
+    }
+}
+

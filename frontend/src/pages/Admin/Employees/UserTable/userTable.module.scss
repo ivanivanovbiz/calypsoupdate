@@ -1,0 +1,226 @@
+ 
+
+.top {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 16px;
+
+  @media (max-width: 768px) {
+    flex-direction: column;
+    align-items: flex-start;
+
+    .dropdown {
+      margin-bottom: 10px;
+    }
+
+    .filterBtn {
+      align-self: flex-start;
+    }
+  }
+}
+
+.dropdown {
+  padding: 8px 14px;
+  background: #ffffff;
+  border: 1px solid #dcdcdc;
+  border-radius: 8px;
+  color: #333;
+  font-size: 16px;
+
+  @media (max-width: 768px) {
+    display: none;
+  }
+}
+
+.filterBtn {
+  background: none;
+  color: #666;
+  font-size: 16px;
+  border: none;
+  cursor: pointer;
+  padding: 8px 14px;
+
+  &:hover {
+    text-decoration: underline;
+  }
+}
+
+.tableWrapper {
+  width: 100%;
+  overflow-x: auto;
+  background: #f2f2f2;
+  border-radius: 16px;
+  box-shadow: 0 0 10px rgba(0, 0, 0, 0.04);
+
+  @media (max-width: 768px) {
+    padding-bottom: 10px;
+  }
+}
+
+.table {
+  width: 100%;
+  min-width: 800px;
+  border-collapse: separate;
+  border-spacing: 0;
+  font-size: 15px;
+}
+
+thead tr {
+  background: #f2f2f2;
+}
+
+thead th {
+  text-align: left;
+  padding: 12px;
+  color: #555;
+  font-weight: 500;
+
+  &:first-child {
+    border-top-left-radius: 16px;
+  }
+
+  &:last-child {
+    border-top-right-radius: 16px;
+  }
+}
+
+tbody td {
+  padding: 12px;
+  border-top: 1px solid #ececec;
+  background: #fff;
+  white-space: nowrap;
+}
+
+tbody tr:last-child td:first-child {
+  border-bottom-left-radius: 16px;
+}
+
+tbody tr:last-child td:last-child {
+  border-bottom-right-radius: 16px;
+}
+
+.managerTag {
+  display: inline-block;
+  background: #e3e6ea;
+  color: #333;
+  padding: 4px 12px;
+  margin-left: 8px;
+  border-radius: 12px;
+  font-size: 13px;
+}
+
+.pagination {
+  display: flex;
+  justify-content: flex-start;
+  align-items: center;
+  margin-top: 16px;
+  gap: 10px;
+  width: 205px;
+}
+
+.navBtn {
+  background: #fff;
+  border: 1px solid #dcdcdc;
+  border-radius: 12px;
+  padding: 8px 20px;
+  color: #333;
+  font-weight: 500;
+  font-size: 15px;
+  cursor: pointer;
+  transition: all 0.2s ease;
+
+  &:hover {
+    background: #f0f0f0;
+  }
+}
+
+.modalOverlay {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background: rgba(0, 0, 0, 0.6);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  z-index: 1000;
+  backdrop-filter: blur(3px);
+}
+
+.modalContent {
+  background: #ffffff;
+  padding: 25px;
+  border-radius: 10px;
+  box-shadow: 0 8px 25px rgba(0, 0, 0, 0.3);
+  position: relative;
+  max-width: 450px;
+  width: 90%;
+  max-height: 90%;
+  overflow-y: auto;
+  animation: fadeInScale 0.3s ease-out;
+}
+
+.closeModalButton {
+  position: absolute;
+  top: 10px;
+  right: 10px;
+  background: none;
+  border: none;
+  font-size: 2rem;
+  cursor: pointer;
+  color: #888;
+  padding: 5px;
+  line-height: 1;
+
+  &:hover {
+    color: #333;
+  }
+}
+
+@keyframes fadeInScale {
+  from {
+    opacity: 0;
+    transform: scale(0.9);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+.ipList {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+  font-size: 0.85em;
+  line-height: 1.3;
+
+  li {
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+}
+
+.noIpMessage {
+  font-size: 0.8em;
+  color: #888;
+}
+
+.actionButton {
+  background-color: #007bff;
+  color: white;
+  border: none;
+  padding: 8px 12px;
+  border-radius: 6px;
+  cursor: pointer;
+  font-size: 14px;
+  white-space: nowrap;
+  transition: background-color 0.2s ease;
+
+  &:hover {
+    background-color: #0056b3;
+  }
+}

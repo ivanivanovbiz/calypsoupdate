@@ -1,0 +1,99 @@
+.wrapper {
+    padding: 20px;
+}
+
+.header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 20px;
+}
+
+.exportBtn {
+    width: 167px;
+    height: 56px;
+    background-color: #f09700;
+    color: white;
+    border-radius: 999px;
+    border: none;
+    cursor: pointer;
+    font-weight: 600;
+    font-size: 17px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+
+    img {
+        width: 26px;
+        height: 26px;
+    }
+}
+
+.statusDot {
+    background-color: #77b146;
+    border-radius: 50%;
+    width: 20px;
+    height: 20px;
+    display: inline-block;
+}
+
+.payInfo {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
+
+.avatar {
+    width: 25px;
+    height: 25px;
+    border-radius: 50%;
+}
+
+.clientName {
+    color: #666;
+    font-size: 13px;
+}
+
+.todayBlock {
+    background-color: #f0f0f0;
+    padding: 6px 12px;
+    border-radius: 12px;
+    font-size: 14px;
+    display: inline-block;
+    margin-bottom: 12px;
+}
+
+.exportBtn {
+    width: 167px;
+    height: 56px;
+    background-color: #f09700;
+    color: white;
+    border-radius: 20px;
+    border: none;
+    cursor: pointer;
+    font-weight: 600;
+    font-size: 17px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+
+    img {
+        width: 26px;
+        height: 26px;
+    }
+
+    span {
+        display: inline;
+    }
+
+    @media (max-width: 768px) {
+        width: 56px;
+        padding: 0;
+
+        span {
+            display: none;
+        }
+    }
+}

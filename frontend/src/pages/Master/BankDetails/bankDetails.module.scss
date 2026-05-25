@@ -1,0 +1,73 @@
+.pageWrapper {
+    padding: 30px;
+
+    @media (max-width: 768px) {
+        padding: 15px;
+    }
+}
+
+.header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 26px;
+}
+
+.title {
+    font-size: 24px;
+    font-weight: bold;
+}
+
+.icon {
+    width: 26px;
+    height: 26px;
+    vertical-align: middle;
+}
+
+.filters {
+    display: flex;
+    align-items: center;
+    margin-bottom: 16px;
+    flex-wrap: wrap;
+    gap: 16px;
+}
+
+
+
+.filterIcon {
+    width: 21px;
+    height: 21px;
+}
+
+
+.filterTextBtn {
+    background: none;
+    border: none;
+    padding: 8px 16px;
+    font-size: 1.25rem;
+    color: #949494;
+    cursor: pointer;
+    transition: color 0.3s;
+
+    &:hover {
+        color: #6B7280;
+    }
+}
+
+.cardsContainer {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(320px, 1fr));
+    gap: 20px;
+}
+
+.pagination {
+    margin-top: 20px;
+    display: flex;
+    gap: 16px;
+}
+
+.setInput {
+    width: 100%;
+    max-width: 440px;
+    box-sizing: border-box;
+}

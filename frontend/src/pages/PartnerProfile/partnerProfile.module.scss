@@ -1,0 +1,95 @@
+.container {
+  padding: 24px;
+  max-width: 1200px;
+  margin: 0 auto;
+}
+
+.mainTitle {
+  margin-bottom: 32px !important;
+}
+
+.profileCard {
+  border-radius: 16px !important;
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.04) !important;
+  margin-bottom: 40px;
+
+  .profileHeader {
+    display: flex;
+    align-items: center;
+    gap: 20px;
+    margin-bottom: 12px;
+  }
+
+  .avatar {
+    background-color: #f0f5ff;
+    color: #1890ff;
+    border: 2px solid #e6f7ff;
+  }
+}
+
+.methodsSection {
+  margin-top: 20px;
+}
+
+.methodsGrid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(320px, 1fr));
+  gap: 24px;
+}
+
+.methodCard {
+  border-radius: 12px !important;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.03) !important;
+  transition: all 0.3s ease !important;
+
+  &:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 8px 24px rgba(0, 0, 0, 0.08) !important;
+  }
+
+  .methodInfo {
+    p {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      margin-bottom: 12px;
+      font-size: 14px;
+    }
+  }
+
+  .typesRow {
+    margin: 16px 0;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 4px;
+  }
+
+  .apiUrl {
+    background: #fcfcfc;
+    padding: 12px;
+    border-radius: 8px;
+    border: 1px solid #f0f0f0;
+
+    pre {
+      margin: 4px 0 0;
+      font-family: 'SFMono-Regular', Consolas, 'Liberation Mono', Menlo, monospace;
+      font-size: 11px;
+      color: #595959;
+      white-space: pre-wrap;
+      word-break: break-all;
+    }
+  }
+}
+
+.loading, .error {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  height: 300px;
+  font-size: 16px;
+  color: #8c8c8c;
+}
+
+.error {
+  color: #ff4d4f;
+}

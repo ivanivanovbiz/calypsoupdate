@@ -1,0 +1,398 @@
+.container {
+    max-width: 437px;
+    display: flex;
+    flex-direction: column;
+    gap: 30px;
+    
+    @media (max-width: 768px) {
+        max-width: 100%;
+        gap: 20px;
+    }
+}
+
+/* Стили для блоков .block и .blockToggle - разделены */
+.block {
+    background: #F2F2F2;
+    border-radius: 16px;
+    padding: 20px;
+    margin-bottom: 20px;
+    box-shadow: 0px 1px 2px rgba(0, 0, 0, 0.05);
+}
+
+.blockToggle {
+    background: #F2F2F2;
+    border-radius: 20px;
+    box-shadow: 0 0 20px rgba(0, 0, 0, 0.12);
+    padding: 30px;
+
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+
+    @media (max-width: 768px) {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 15px;
+        
+        .switch {
+            align-self: flex-end;
+        }
+    }
+}
+
+.blockToggle h3,
+.blockToggle .IMtitle {
+    margin: 0 0 20px 0;
+    font-size: 24px;
+    font-weight: 600;
+    color: #0E0E0E;
+}
+
+.block h3,
+.block .IMtitle {
+    margin: 0 0 20px 0;
+    font-size: 24px;
+    font-weight: 600;
+    color: #0E0E0E;
+}
+
+.block label,
+.blockToggle label {
+    margin-bottom: 12px;
+    font-size: 18px;
+    color: #0E0E0E;
+}
+
+.block input[type="text"],
+.block input[type="file"],
+.blockToggle input[type="text"],
+.blockToggle input[type="file"] {
+    width: 100%;
+    padding: 20px;
+    border-radius: 50px;
+    border: 1px solid #D9D9D9;
+    margin-bottom: 20px;
+    font-size: 18px;
+    outline: none;
+    box-sizing: border-box;
+}
+
+.block input[type="text"]:focus,
+.block input[type="file"]:focus,
+.blockToggle input[type="text"]:focus,
+.blockToggle input[type="file"]:focus {
+    border-color: #000;
+}
+
+.block button,
+.block .inputt,
+.blockToggle button,
+.blockToggle .inputt {
+    width: 100%;
+    padding: 20px;
+    border-radius: 50px;
+    font-size: 20px;
+    font-weight: 500;
+    cursor: pointer;
+    transition: background 0.3s;
+    border: none;
+    display: inline-block;
+    text-align: center;
+    box-sizing: border-box;
+    background: #0E0E0E;
+    color: #fff;
+}
+
+.block button:hover,
+.block .inputt:hover,
+.blockToggle button:hover,
+.blockToggle .inputt:hover {
+    background: #333;
+}
+
+/* Параграфы и span */
+.block p,
+.blockToggle p {
+    margin: 0 0 8px 0;
+    font-size: 16px;
+}
+
+.block p span,
+.blockToggle p span {
+    font-weight: bold;
+}
+
+.block small,
+.blockToggle small {
+    display: block;
+    margin-bottom: 20px;
+    color: #666;
+}
+
+.radioGroup {
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+}
+
+.radioGroup label.radioLabel {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    font-size: 18px;
+    color: #0E0E0E;
+    position: relative;
+    cursor: pointer;
+}
+
+.radioGroup label.radioLabel input[type="radio"] {
+    opacity: 0;
+    position: absolute;
+    cursor: pointer;
+}
+
+.radioGroup label.radioLabel .customRadio {
+    width: 20px;
+    height: 20px;
+    border: 2px solid #D9D9D9;
+    border-radius: 50%;
+    position: relative;
+    display: inline-block;
+    flex-shrink: 0;
+}
+
+.radioGroup label.radioLabel input[type="radio"]:checked+.customRadio {
+    border-color: #F09700;
+}
+
+.radioGroup label.radioLabel input[type="radio"]:checked+.customRadio::after {
+    content: "";
+    position: absolute;
+    top: 3px;
+    left: 3px;
+    width: 10px;
+    height: 10px;
+    background-color: #F09700;
+    border-radius: 50%;
+}
+
+.switch {
+    position: relative;
+    display: inline-block;
+    width: 82px;
+    height: 35.58px;
+}
+
+.switch input {
+    opacity: 0;
+    width: 0;
+    height: 0;
+    position: absolute;
+    left: 0;
+    top: 0;
+    cursor: pointer;
+    z-index: 2;
+}
+
+.slider {
+    position: absolute;
+    cursor: pointer;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background-color: #ccc;
+    transition: 0.4s;
+    border-radius: 35.58px;
+    user-select: none;
+    z-index: 1;
+}
+
+.slider:before {
+    position: absolute;
+    content: "";
+    height: 27.58px;
+    width: 27.58px;
+    left: 4px;
+    bottom: 4px;
+    background-color: white;
+    transition: 0.4s;
+    border-radius: 50%;
+    box-shadow: 0 0 3px rgba(0, 0, 0, 0.2);
+}
+
+.switch input:checked+.slider {
+    background-color: #949494;
+}
+
+.switch input:checked+.slider:before {
+    transform: translateX(44px);
+}
+
+.uploadButton {
+    background-color: #050c12;
+    color: white;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    width: 100%;
+    padding: 20px;
+    border: none;
+    border-radius: 999px;
+    font-size: 14px;
+    font-weight: 500;
+    cursor: pointer;
+    transition: background-color 0.2s ease;
+    box-shadow: 0px 2px 6px rgba(0, 0, 0, 0.1);
+    position: relative;
+    margin-top: 30px;
+    text-align: center;
+}
+
+.uploadButton input {
+    display: none;
+}
+
+.IMtitle {
+    color: #041523;
+    font-size: 24px;
+    font-weight: 500;
+    margin: 0;
+}
+
+.newname {
+    color: #041523;
+    font-size: 18px;
+}
+
+.uploadContent {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+}
+
+.minute {
+    color: #F09700;
+    font-size: 18px;
+    font-weight: 500;
+}
+
+.every {
+    color: #041523;
+    font-size: 18px;
+    font-weight: 500;
+}
+
+.secondtime {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    color: #626262;
+    font-size: 16px;
+    font-weight: 400;
+    margin-top: 30px;
+}
+
+.secondtime img {
+    vertical-align: middle;
+    display: inline-block;
+    height: 16px;
+    width: auto;
+    margin-right: 6px;
+}
+
+.icon {
+    width: 26px;
+    height: 26px;
+}
+
+.uploadText {
+    color: white;
+    font-weight: 500;
+}
+
+.subtitle {
+    font-size: 16px;
+    font-weight: 400;
+    color: #626262;
+}
+
+.change {
+    margin-top: 10px;
+}
+
+.changeInp {
+    margin-top: 15px;
+}
+
+.secondIn {
+    margin-top: 15px;
+}
+
+.title {
+    font-size: 16px;
+    font-weight: 600;
+    margin-bottom: 12px;
+    color: #1e1e1e;
+}
+.bankListContainer {
+    background-color: #fff;
+    border-radius: 16px;
+    padding: 20px;
+    box-shadow: 0px 1px 2px rgba(0, 0, 0, 0.05);
+    font-family: inherit;
+    margin-bottom: 24px;
+}
+
+
+.bankList {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    max-height: 500px;
+    overflow-y: auto;
+}
+
+.bankItem {
+    display: flex;
+}
+
+.bankLabel {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    width: 100%;
+    padding: 6px 10px;
+    border-radius: 10px;
+    transition: background 0.2s;
+    cursor: pointer;
+
+    @media (max-width: 468px) {
+        width: 100px;
+    }
+}
+
+.bankLabel:hover {
+    background-color: #f3f3f3;
+}
+
+.checkbox {
+    width: 16px;
+    height: 16px;
+    accent-color: #000;
+}
+
+.bankLogo {
+    width: 20px;
+    height: 20px;
+    object-fit: contain;
+}
+
+.bankName {
+    font-size: 14px;
+    color: #333;
+}

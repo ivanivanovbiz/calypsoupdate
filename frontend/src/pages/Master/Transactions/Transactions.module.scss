@@ -1,0 +1,244 @@
+.page {
+  padding: 12px 14px;
+}
+
+.header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  margin-bottom: 14px;
+}
+
+.summary {
+  color: var(--text-color2);
+  font-size: 14px;
+  white-space: nowrap;
+}
+
+.filters {
+  display: grid;
+  grid-template-columns: repeat(5, minmax(150px, 1fr));
+  gap: 8px;
+  margin-bottom: 12px;
+}
+
+.control {
+  width: 100%;
+  height: 34px;
+  border: 1px solid var(--border);
+  border-radius: 6px;
+  background: var(--default-bg);
+  color: var(--text-color);
+  padding: 0 9px;
+  font-size: 12px;
+  outline: none;
+}
+
+.switchControl {
+  width: 100%;
+  height: 34px;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 0 9px;
+  border: 1px solid var(--border);
+  border-radius: 6px;
+  background: var(--default-bg);
+  color: var(--text-color);
+  font-size: 12px;
+  white-space: nowrap;
+}
+
+.resetButton,
+.pagination button {
+  height: 34px;
+  border: 1px solid var(--border);
+  border-radius: 6px;
+  background: var(--default-bg);
+  color: var(--text-color);
+  padding: 0 12px;
+  cursor: pointer;
+  font-size: 12px;
+}
+
+.resetButton:hover,
+.pagination button:hover:not(:disabled) {
+  border-color: var(--yellow);
+}
+
+.pagination button:disabled {
+  color: var(--text-color2);
+  cursor: not-allowed;
+  opacity: 0.55;
+}
+
+.state,
+.error {
+  padding: 18px 0;
+  color: var(--text-color);
+}
+
+.error {
+  color: var(--red);
+}
+
+.amountCell {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.amountCell small {
+  color: var(--text-color2);
+}
+
+.detailCell {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  min-width: 96px;
+}
+
+.detailCell small {
+  color: var(--text-color2);
+  font-size: 10px;
+  line-height: 1.2;
+}
+
+.copyIdButton {
+  width: fit-content;
+  max-width: 100%;
+  border: 0;
+  border-radius: 4px;
+  background: transparent;
+  color: var(--text-color2);
+  padding: 1px 3px;
+  margin-left: -3px;
+  font: inherit;
+  font-size: 10px;
+  line-height: 1.2;
+  text-align: left;
+  cursor: pointer;
+  overflow-wrap: anywhere;
+  user-select: none;
+}
+
+.copyIdButtonSmall {
+  font-size: 10px;
+}
+
+.copyIdButton:hover {
+  background: rgba(240, 151, 0, 0.12);
+  color: var(--yellow);
+}
+
+.statusBadge {
+  display: inline-flex;
+  align-items: center;
+  min-height: 20px;
+  border-radius: 999px;
+  padding: 2px 7px;
+  font-size: 11px;
+  font-weight: 600;
+}
+
+.statusSuccess {
+  background: rgba(119, 177, 70, 0.14);
+  color: #3d7f26;
+}
+
+.statusPending {
+  background: rgba(240, 151, 0, 0.16);
+  color: #9a6200;
+}
+
+.statusDanger {
+  background: rgba(180, 52, 32, 0.14);
+  color: #b43420;
+}
+
+.statusDefault {
+  background: rgba(98, 98, 98, 0.14);
+  color: var(--text-color2);
+}
+
+.pagination {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-top: 10px;
+}
+
+.pagination span {
+  min-width: 76px;
+  text-align: center;
+  color: var(--text-color);
+}
+
+.compactTable {
+  font-size: 12px;
+
+  :global(.tableWrapper) {
+    border-radius: 8px;
+  }
+
+  :global(table) {
+    min-width: 1380px;
+  }
+
+  :global(th),
+  :global(td) {
+    padding: 8px 10px !important;
+    font-size: 12px;
+    line-height: 1.2;
+    vertical-align: middle;
+  }
+
+  :global(th) {
+    font-weight: 700;
+  }
+}
+
+.modalGrid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 12px 16px;
+}
+
+.modalActions {
+  display: flex;
+  justify-content: flex-start;
+  margin: 4px 0 18px;
+}
+
+.modalSectionTitle {
+  margin: 12px 0;
+  font-size: 18px;
+  color: var(--text-color);
+}
+
+@media (max-width: 1100px) {
+  .filters {
+    grid-template-columns: repeat(3, minmax(150px, 1fr));
+  }
+}
+
+@media (max-width: 680px) {
+  .page {
+    padding: 16px;
+  }
+
+  .header {
+    align-items: flex-start;
+    flex-direction: column;
+  }
+
+  .filters {
+    grid-template-columns: 1fr;
+  }
+
+  .modalGrid {
+    grid-template-columns: 1fr;
+  }
+}
