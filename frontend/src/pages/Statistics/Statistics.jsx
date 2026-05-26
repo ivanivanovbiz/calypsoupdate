@@ -198,17 +198,19 @@ console.log(paymentsData);
       header: "Статус",
       accessor: "status",
       render: (val) => (
-        <span
-          title={statusLabelRu(val)}
-          style={{
-            backgroundColor: statusColor(val),
-            borderRadius: "50%",
-            width: 16,
-            height: 16,
-            display: "inline-block",
-          }}
-        />
-        {statusLabelRu(val)}
+        <>
+          <span
+            title={statusLabelRu(val)}
+            style={{
+              backgroundColor: statusColor(val),
+              borderRadius: "50%",
+              width: 16,
+              height: 16,
+              display: "inline-block",
+            }}
+          />
+          {statusLabelRu(val)}
+        </>
       ),
     },
     {

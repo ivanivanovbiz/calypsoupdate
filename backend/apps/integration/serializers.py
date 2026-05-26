@@ -96,6 +96,7 @@ class PaymentRequestSerializer(serializers.ModelSerializer):
     status = serializers.CharField(read_only=True)
     bank_details = serializers.SerializerMethodField()
     status_updated_at = serializers.SerializerMethodField()
+    receipt_url = serializers.SerializerMethodField()
 
     class Meta:
         model = PaymentRequest
@@ -107,6 +108,7 @@ class PaymentRequestSerializer(serializers.ModelSerializer):
             'description',
             'status',
             'bank_details',
+            'receipt_url',
             'created_at',
             'status_updated_at',
             'rate',
@@ -130,6 +132,16 @@ class PaymentRequestSerializer(serializers.ModelSerializer):
         if obj.status == "expired" and obj.expires_at:
             return obj.expires_at
         return None
+
+    def get_receipt_url(self, obj):
+        receipt = getattr(obj, "receipt", None)
+        if not receipt:
+            return None
+        request = self.context.get("request")
+        try:
+            return request.build_absolute_uri(receipt.url) if request else receipt.url
+        except Exception:
+            return None
 class WorkerPublicSerializer(serializers.ModelSerializer):
     phone = serializers.SerializerMethodField()
 

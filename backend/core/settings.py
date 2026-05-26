@@ -36,6 +36,10 @@ CALYPSO_PUBLIC_BASE_URL = env.str(
     "CALYPSO_PUBLIC_BASE_URL",
     "https://calypso.gold",
 )
+CALYPSO_FLOW_URL = env.str(
+    "CALYPSO_FLOW_URL",
+    "https://calypso.gold",
+)
 
 
 # Application definition

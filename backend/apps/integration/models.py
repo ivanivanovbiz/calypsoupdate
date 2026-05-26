@@ -235,6 +235,7 @@ class PaymentStatus(models.TextChoices):
 
 ACTIVE_PAYMENT_STATUSES = (
     "pending",
+    "checking",
     "process",
     "processing",
     "paid",
@@ -243,6 +244,7 @@ ACTIVE_PAYMENT_STATUSES = (
 
 ACTIVE_PAYMENT_STATUSES_CONFLICT = (
     "pending",
+    "checking",
     "process",
     "processing",
     "appeal",
@@ -281,6 +283,12 @@ class PaymentRequest(models.Model):
     callback_url = models.URLField(blank=True, null=True)
     success_url = models.URLField(blank=True, null=True)
     fail_url = models.URLField(blank=True, null=True)
+    receipt = models.FileField(
+        upload_to="payment_receipts/%Y/%m/%d/",
+        null=True,
+        blank=True,
+        help_text="Чек, прикрепленный клиентом в платежном окне.",
+    )
 
     status       = models.CharField(
         max_length=16,

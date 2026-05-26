@@ -6,6 +6,7 @@ from rest_framework.response import Response
 from rest_framework.permissions import IsAuthenticated, AllowAny
 from rest_framework.views import APIView
 from rest_framework import serializers, viewsets, permissions
+from rest_framework.parsers import JSONParser, MultiPartParser, FormParser
 from django_filters.rest_framework import DjangoFilterBackend
 from rest_framework.pagination import PageNumberPagination
 from rest_framework.filters import SearchFilter, OrderingFilter
@@ -613,6 +614,32 @@ class BankDetailsExternalView(generics.GenericAPIView):
     def _clean_url(value) -> str:
         return str(value or "").strip()
 
+    def _payment_flow_url(self, merchant, payment: PaymentRequest) -> str:
+        payment_id = str(getattr(payment, "payment_id", None) or payment.pk)
+        configured = (
+            getattr(merchant, "flow_url", None)
+            or getattr(settings, "CALYPSO_FLOW_URL", None)
+            or getattr(settings, "CALYPSO_PUBLIC_BASE_URL", None)
+            or "https://calypso.gold"
+        )
+        base = str(configured or "").strip() or "https://calypso.gold"
+        if "{payment_id}" in base or "{id}" in base:
+            return base.replace("{payment_id}", payment_id).replace("{id}", payment_id)
+        return f"{base.rstrip('/')}/{payment_id}"
+
+    def _response_with_flow_url(self, payload: dict, payment: PaymentRequest, *, extra: Optional[dict] = None) -> Response:
+        flow_url = self._payment_flow_url(payment.merchant, payment)
+        payload["url"] = flow_url
+        payload["flow_url"] = flow_url
+        payment_info = payload.get("payment_request")
+        if isinstance(payment_info, dict):
+            payment_info["url"] = flow_url
+            payment_info["flow_url"] = flow_url
+        body = {"status": True, "result": payload, "url": flow_url, "flow_url": flow_url}
+        if extra:
+            body.update(extra)
+        return Response(body)
+
     def _merchant_request_meta(self, request) -> dict:
         params = self._request_params(request)
         return {
@@ -822,7 +849,7 @@ class BankDetailsExternalView(generics.GenericAPIView):
                 method=response_method,
             )
             payload["duplicate"] = True
-            return Response({"status": True, "result": payload, "url": ""})
+            return self._response_with_flow_url(payload, pr)
 
         if pr.bank_details_id:
             payload = self.serializer_class(
@@ -850,7 +877,7 @@ class BankDetailsExternalView(generics.GenericAPIView):
                 payment_info[field] = val
         payload["payment_request"] = payment_info
 
-        return Response({"status": True, "result": payload, "url": ""})
+        return self._response_with_flow_url(payload, pr)
 
     def _find_existing_merchant_payment(self, merchant, merchant_order_id: str) -> PaymentRequest | None:
         if not merchant_order_id:
@@ -1378,7 +1405,14 @@ class BankDetailsExternalView(generics.GenericAPIView):
                             method=method,
                         )
 
-                        return Response({"status": True, "result": payload, "url": partner_resp.get("url", "")})
+                        provider_url = partner_resp.get("url", "")
+                        if provider_url:
+                            payload["provider_url"] = provider_url
+                        return self._response_with_flow_url(
+                            payload,
+                            pr,
+                            extra={"provider_url": provider_url} if provider_url else None,
+                        )
 
                     logger.warning(
                         "[partner_route] create_payment_rejected partner_method_id=%s error=%s",
@@ -1590,7 +1624,7 @@ class BankDetailsExternalView(generics.GenericAPIView):
                 payment_info[field] = val
         payload['payment_request'] = payment_info
 
-        return Response({"status": True, "result": payload, "url": ""})
+        return self._response_with_flow_url(payload, pr)
 
 
 class MerchantTestPaymentCreateView(BankDetailsExternalView):
@@ -2048,6 +2082,7 @@ class PaymentStatusView(generics.GenericAPIView):
     Вернёт статус заявки и связанные ключевые поля.
     """
     authentication_classes = [APITokenAuthentication]
+    parser_classes = [JSONParser, MultiPartParser, FormParser]
     # permission_classes = [HasAPITokenScope]
     # required_scopes = ['submit_payment']  # можно завести отдельный scope 'read_payment' при желании
 
@@ -2062,32 +2097,144 @@ class PaymentStatusView(generics.GenericAPIView):
     #         raise PermissionDenied({"detail": "Merchant not linked to this API token."})
     #     return token.merchant
 
+    def _receipt_url(self, request, payment):
+        receipt = getattr(payment, "receipt", None)
+        if not receipt:
+            return None
+        try:
+            return request.build_absolute_uri(receipt.url)
+        except Exception:
+            return None
+
+    def _serialize_public_payment(self, request, payment):
+        partner_tx = getattr(payment, "partner_transaction", None)
+        external_details = getattr(partner_tx, "external_bank_details", None) or {}
+        bank_details = payment.bank_details
+        return {
+            "payment_id": str(payment.payment_id),
+            "status": payment.status,
+            "amount": str(payment.amount),
+            "currency": payment.currency,
+            "description": payment.description,
+            "method": payment.method,
+            "merchant_order_id": payment.merchant_order_id,
+            "bank_details_id": payment.bank_details_id,
+            "bank_details": {
+                "bank_name": getattr(bank_details, "bank_name", "") if bank_details else "",
+                "full_name": getattr(bank_details, "full_name", "") if bank_details else "",
+                "card_number": getattr(bank_details, "card_number", "") if bank_details else "",
+                "phone_number": getattr(bank_details, "phone_sbp", "") if bank_details else "",
+                "account_number": getattr(bank_details, "account_number", "") if bank_details else "",
+            },
+            "external_bank_details": external_details,
+            "receipt_url": self._receipt_url(request, payment),
+            "created_at": payment.created_at,
+            "updated_at": payment.updated_at if hasattr(payment, "updated_at") else None,
+            "expires_at": payment.expires_at,
+            "success_uri": payment.success_url,
+            "fail_uri": payment.fail_url,
+        }
+
+    def _get_payment_for_public_status(self, payment_id):
+        return get_object_or_404(
+            PaymentRequest.objects.select_related(
+                "bank_details",
+                "merchant",
+                "partner_transaction",
+                "partner_transaction__partner_method",
+                "partner_transaction__partner_method__partner",
+            ),
+            pk=payment_id,
+        )
+
     def get(self, request, payment_id, *args, **kwargs):
         # merchant = self.get_merchant_from_token(request)
         
         # Достаём заявку ТОЛЬКО своего мерчанта
-        pr = get_object_or_404(
-            PaymentRequest.objects.select_related('bank_details'),
-            pk=payment_id
-        )
+        pr = self._get_payment_for_public_status(payment_id)
 
         # Можно добавить расчет expires_at, если у модели есть TTL
         # Пример: expires_at = pr.created_at + timedelta(seconds=300)
 
         return Response({
             "status": True,
-            "result": {
-                "payment_id": str(pr.payment_id),
-                "status": pr.status,                  # pending | paid | rejected | expired
-                "amount": str(pr.amount),
-                "currency": pr.currency,
-                "description": pr.description,   
-                "bank_details_id": pr.bank_details_id,
-                "created_at": pr.created_at,
-                "updated_at": pr.updated_at if hasattr(pr, "updated_at") else None,
-                # "rate": str(pr.rate) if hasattr(pr, "rate") else None,
-            }
+            "result": self._serialize_public_payment(request, pr),
         })
+
+    def patch(self, request, payment_id, *args, **kwargs):
+        return self._update_client_status(request, payment_id)
+
+    def post(self, request, payment_id, *args, **kwargs):
+        return self._update_client_status(request, payment_id)
+
+    def _update_client_status(self, request, payment_id):
+        raw_status = str(request.data.get("status") or "checking").strip().lower()
+        status_aliases = {
+            "in_check": "checking",
+            "paid_check": "checking",
+            "client_paid": "checking",
+            "canceled": "rejected",
+            "cancelled": "rejected",
+        }
+        new_status = status_aliases.get(raw_status, raw_status)
+        if new_status not in {"checking", "rejected", "expired"}:
+            return Response(
+                {"status": False, "detail": "Недопустимый статус для платежного окна."},
+                status=status.HTTP_400_BAD_REQUEST,
+            )
+
+        receipt = request.FILES.get("file") or request.FILES.get("receipt") or request.FILES.get("check")
+        with transaction.atomic():
+            payment = (
+                PaymentRequest.objects.select_for_update()
+                .select_related(
+                    "bank_details",
+                    "merchant",
+                    "partner_transaction",
+                    "partner_transaction__partner_method",
+                    "partner_transaction__partner_method__partner",
+                )
+                .get(pk=payment_id)
+            )
+            update_fields = []
+            if new_status and payment.status not in {"paid", "rejected", "expired"}:
+                payment.status = new_status
+                update_fields.append("status")
+            if receipt:
+                payment.receipt = receipt
+                update_fields.append("receipt")
+            if update_fields:
+                payment.save(update_fields=update_fields)
+
+        if receipt:
+            self._forward_receipt(payment, request)
+            transaction.on_commit(lambda p=payment: TelegramDisputeService.notify_client_receipt(p))
+
+        payment = self._get_payment_for_public_status(payment_id)
+        return Response({"status": True, "result": self._serialize_public_payment(request, payment)})
+
+    def _forward_receipt(self, payment, request):
+        partner_tx = getattr(payment, "partner_transaction", None)
+        if not partner_tx:
+            return
+        try:
+            from .adapters.factory import get_adapter
+
+            receipt_url = self._receipt_url(request, payment)
+            adapter = get_adapter(partner_tx.partner_method)
+            adapter.submit_appeal(
+                partner_transaction=partner_tx,
+                reason="Клиент предоставил чек по заявке",
+                amount=payment.amount,
+                extra_payload={
+                    "receipt_url": receipt_url,
+                    "receipt": receipt_url,
+                    "check_url": receipt_url,
+                    "rocketpay_id": str(payment.payment_id),
+                },
+            )
+        except Exception:
+            logger.exception("Failed to forward client receipt payment_id=%s", payment.payment_id)
 
 
 class AppealSubmitView(generics.CreateAPIView):

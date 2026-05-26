@@ -11,6 +11,7 @@ SUCCESS_PAYMENT_STATUSES = {
 
 EXPIRABLE_PAYMENT_STATUSES = {
     "pending",
+    "checking",
     "process",
     "processing",
     "created",

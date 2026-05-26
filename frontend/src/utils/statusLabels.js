@@ -11,6 +11,7 @@ export const STATUS_LABELS_RU = {
   pending: "В процессе",
   process: "В процессе",
   processing: "В процессе",
+  checking: "На проверке",
 
   canceled: "Отменен",
   cancelled: "Отменен",

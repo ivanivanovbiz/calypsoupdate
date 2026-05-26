@@ -8,6 +8,7 @@ API_TOKEN_SCOPES = (
 
 PAYMENT_STATUS_CHOICES = (
     ('pending', 'Заявка в ожидании'),
+    ('checking', 'На проверке'),
     ('approved', 'Заявка одобрена'),
     ('rejected', 'Заявка отклонена'),
     ('expired', 'Срок заявки истек'),

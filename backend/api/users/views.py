@@ -1,3 +1,4 @@
+import os
 import requests
 from rest_framework import generics, permissions, mixins, viewsets, status, serializers
 from rest_framework.response import Response
@@ -18,7 +19,11 @@ from django.contrib.auth.hashers import make_password
 from django.shortcuts import get_object_or_404
 from tronpy import Tron
 
-from apps.users.middleware import log_authentication
+if os.environ.get("SKIP_USER_MIDDLEWARE_IMPORT") == "1":
+    def log_authentication(*args, **kwargs):
+        return None
+else:
+    from apps.users.middleware import log_authentication
 from apps.wallet.models import CryptoTransaction, WithdrawalRequest
 from apps.users.permissions import IsAdminRole, IsRoleAndAllowedIP
 from apps.users.models import LoginLog, Transaction, User, BankDetails, UserActionLog, AllowedIP

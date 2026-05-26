@@ -1,0 +1,18 @@
+
+.copy__board {
+    background: #B9B9B921;
+}
+
+
+.details-block {
+    box-shadow: 0 0 20px 0 rgba(0,0,0,0.1) !important;
+}
+
+.details-value {
+    letter-spacing: 0.02em;
+}
+
+.details-amount {
+    letter-spacing: 0.04em;
+    font-variant-numeric: tabular-nums;
+}

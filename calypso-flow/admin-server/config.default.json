@@ -1,0 +1,193 @@
+{
+  "version": 1,
+  "draft": {
+    "updatedAt": "2026-04-01T00:00:00.000Z",
+    "timerSeconds": 900,
+    "warningText": "Переводите только указанную сумму, иначе платёж может не зачислиться.",
+    "pendingDescription": "Ваш платёж проверяется. Обычно это занимает несколько минут.",
+    "methods": [
+      {
+        "id": "sbp",
+        "label": "СБП",
+        "enabled": true,
+        "flow": "sbp",
+        "match": ["sbp", "sbpwt", "сбп"]
+      },
+      {
+        "id": "c2c",
+        "label": "C2C",
+        "enabled": true,
+        "flow": "c2c",
+        "match": ["c2c", "c2cwt", "card", "card_ru"]
+      },
+      {
+        "id": "sim",
+        "label": "SIM",
+        "enabled": false,
+        "flow": "default",
+        "match": ["sim"]
+      },
+      {
+        "id": "alfaqr",
+        "label": "Alfa QR",
+        "enabled": false,
+        "flow": "card_transfer",
+        "match": ["alfaqr", "alfabank_qr"]
+      }
+    ],
+    "flows": {
+      "sbp": {
+        "title": "Оплата",
+        "subtitle": "Перевод по СБП",
+        "instructions": [
+          "Откройте приложение вашего банка",
+          "Перейдите в раздел «Перевод по СБП»",
+          "Введите номер телефона получателя",
+          "Подтвердите перевод"
+        ],
+        "showQr": false,
+        "showInstructions": true,
+        "showMethodBadge": false,
+        "accentTheme": "green",
+        "deeplinkBank": "none"
+      },
+      "c2c": {
+        "title": "Оплата",
+        "subtitle": "Перевод по карте",
+        "instructions": [
+          "Откройте приложение вашего банка",
+          "Перейдите в раздел «Перевод по карте»",
+          "Введите номер карты получателя",
+          "Укажите сумму и подтвердите перевод"
+        ],
+        "showQr": false,
+        "showInstructions": true,
+        "showMethodBadge": false,
+        "accentTheme": "green",
+        "deeplinkBank": "none"
+      },
+      "card_transfer": {
+        "title": "Оплата",
+        "subtitle": "Банковский перевод по карте",
+        "instructions": [],
+        "showQr": true,
+        "showInstructions": false,
+        "showMethodBadge": false,
+        "accentTheme": "green",
+        "deeplinkBank": "none"
+      },
+      "default": {
+        "title": "Оплата",
+        "subtitle": "Безопасный перевод",
+        "instructions": [],
+        "showQr": false,
+        "showInstructions": false,
+        "showMethodBadge": true,
+        "accentTheme": "green",
+        "deeplinkBank": "none"
+      }
+    },
+    "geoGroups": [
+      {
+        "id": "RU",
+        "label": "Россия",
+        "methods": ["sbp", "c2c", "sim", "alfaqr"],
+      }
+    ]
+  },
+  "published": {
+    "updatedAt": "2026-04-01T00:00:00.000Z",
+    "timerSeconds": 900,
+    "warningText": "Переводите только указанную сумму, иначе платёж может не зачислиться.",
+    "pendingDescription": "Ваш платёж проверяется. Обычно это занимает несколько минут.",
+    "methods": [
+      {
+        "id": "sbp",
+        "label": "СБП",
+        "enabled": true,
+        "flow": "sbp",
+        "match": ["sbp", "sbpwt", "сбп"]
+      },
+      {
+        "id": "c2c",
+        "label": "C2C",
+        "enabled": true,
+        "flow": "c2c",
+        "match": ["c2c", "c2cwt", "card", "card_ru"]
+      },
+      {
+        "id": "sim",
+        "label": "SIM",
+        "enabled": false,
+        "flow": "default",
+        "match": ["sim"]
+      },
+      {
+        "id": "alfaqr",
+        "label": "Alfa QR",
+        "enabled": false,
+        "flow": "card_transfer",
+        "match": ["alfaqr", "alfabank_qr"]
+      }
+    ],
+    "flows": {
+      "sbp": {
+        "title": "Оплата",
+        "subtitle": "Перевод по СБП",
+        "instructions": [
+          "Откройте приложение вашего банка",
+          "Перейдите в раздел «Перевод по СБП»",
+          "Введите номер телефона получателя",
+          "Подтвердите перевод"
+        ],
+        "showQr": false,
+        "showInstructions": true,
+        "showMethodBadge": false,
+        "accentTheme": "green",
+        "deeplinkBank": "none"
+      },
+      "c2c": {
+        "title": "Оплата",
+        "subtitle": "Перевод по карте",
+        "instructions": [
+          "Откройте приложение вашего банка",
+          "Перейдите в раздел «Перевод по карте»",
+          "Введите номер карты получателя",
+          "Укажите сумму и подтвердите перевод"
+        ],
+        "showQr": false,
+        "showInstructions": true,
+        "showMethodBadge": false,
+        "accentTheme": "green",
+        "deeplinkBank": "none"
+      },
+      "card_transfer": {
+        "title": "Оплата",
+        "subtitle": "Банковский перевод по карте",
+        "instructions": [],
+        "showQr": true,
+        "showInstructions": false,
+        "showMethodBadge": false,
+        "accentTheme": "green",
+        "deeplinkBank": "none"
+      },
+      "default": {
+        "title": "Оплата",
+        "subtitle": "Безопасный перевод",
+        "instructions": [],
+        "showQr": false,
+        "showInstructions": false,
+        "showMethodBadge": true,
+        "accentTheme": "green",
+        "deeplinkBank": "none"
+      }
+    },
+    "geoGroups": [
+      {
+        "id": "RU",
+        "label": "Россия",
+        "methods": ["sbp", "c2c", "sim", "alfaqr"],
+      }
+    ]
+  }
+}

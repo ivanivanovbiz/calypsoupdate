@@ -1,0 +1,310 @@
+{
+  "header": {
+    "way": "Yo'l",
+    "payment": "To'lov",
+    "success": "Muvaffaqiyat"
+  },
+  "mainBlock": {
+    "errorLoading": "Ma'lumotlarni yuklashda xatolik",
+    "noData": "Ma'lumotlar topilmadi",
+    "attentionDesc": "Ko'rsatmalarga diqqat bilan amal qiling, keyin o'tkazmani tasdiqlang",
+    "attentionDescUpi": "UPI o'tkazmasini bajaring, keyin quyida tasdiqlang",
+    "methodSpb": "SPB raqami bo'yicha o'tkazish",
+    "methodUpi": "O'tkazayotgan UPI ID",
+    "methodSpay": "Spay raqami bo'yicha o'tkazish",
+    "methodCardNumber": "Karta raqami bo'yicha o'tkazish",
+    "methodAccountNumber": "Hisob raqami bo'yicha o'tkazish",
+    "enterCode": {
+      "title": "Kodni kiriting",
+      "subtitle": "Kod telefon raqamingizga yuborildi.",
+      "invalidCode": "Noto‘g‘ri kod. Qayta urinib ko‘ring.",
+      "submitError": "Kod yuborishda xatolik.",
+      "resendError": "Kodni qayta yuborib bo‘lmadi.",
+      "resend": "Kodni qayta yuborish",
+      "resending": "Yuborilmoqda...",
+      "resendIn": "Qayta yuborishgacha",
+      "checking": "Tekshirilmoqda...",
+      "confirm": "Tasdiqlash",
+      "cancel": "Bekor qilish",
+      "hint": "Kod kelmasa, telefon raqamingizdagi xabarlarni tekshiring."
+    },
+    "details": {
+      "detailsTransaction": "Banking ilovangizda\nKarta raqami bo'yicha o'tkazishni tanlang va raqamni kiriting",
+      "methodUpi": "O'tkazayotgan UPI ID",
+      "utrOfTransaction": "Tranzaksiyaning UTR",
+      "utrPlaceholder": "UTR ni bu yerga kiriting *",
+      "sumName": {
+        "partOne": "O'tkazing",
+        "partTwo": "aniq",
+        "others": "quyidagi summani"
+      },
+      "name": "Qabul qiluvchining ismini tekshiring",
+      "bankName": "Qabul qiluvchining bankini tanlang",
+      "bankNameMethods": {
+        "m2ctj": "Qabul qiluvchining bankini tanlang",
+        "m2ntj": "Operatorni tanlang",
+        "sim": "Operatorni tanlang",
+        "phone_top_up": "Operatorni tanlang",
+        "phone_topup": "Operatorni tanlang",
+        "default": "Qabul qiluvchining bankini tanlang"
+      },
+      "deepLink": {
+        "button": "{{bank}} ilovasida ochish",
+        "bankDefault": "bank",
+        "pay": "To'lash",
+        "openApp": "Ilovani ochish",
+        "openInBrowser": "Brauzerda ochish",
+        "qr": {
+          "title": "Bir bosishda to'lov",
+          "subtitle": "Telefon kamerangiz bilan kodni skanerlang"
+        }
+      }
+    },
+    "buttons": {
+      "confirm": "O'tkazmani tasdiqlayman",
+      "cancel": "Bitimni bekor qilish",
+      "pay": "To'lash",
+      "uploadCheck": "Kvitansiyani yuklash",
+      "uploadCheckSuccess": "Kvitansiya yuklandi",
+      "backToSite": "Saytga qaytish",
+      "backSupport": "Orqaga qaytish",
+      "contactSupport": "qo'llab-quvvatlashga murojaat qiling"
+    },
+    "finalStatus": {
+      "success": "To'lov muvaffaqiyatli!",
+      "successDescription": "Mablag'lar sizning balansingizga o'tkaziladi",
+      "failed": "Bitim bekor qilindi",
+      "failedDescription": "Siz bitimni bekor qildingiz",
+      "expired": "To'lov uchun vaqt tugadi",
+      "expiredDescription": "Agar siz allaqachon ma'lumotlar bo'yicha o'tkazma qilgan bo'lsangiz —",
+      "supportBtn": "qo'llab-quvvatlashga murojaat qiling",
+      "canceled": "Bitim bekor qilindi",
+      "canceledDescription": "Siz bitimni bekor qildingiz",
+      "amount": "Summa",
+      "transactionId": "To'lov ID:",
+      "contactSupport": "Qo'llab-quvvatlashga murojaat qilish",
+      "back": "Saytga qaytish",
+      "continue": "Saytga qaytish"
+    },
+    "loaderStatus": {
+      "payment": "Sizning to'lovingiz qayta ishlanmoqda",
+      "wait": "Iltimos, biroz kuting."
+    },
+    "footer": {
+      "protection": "Barcha to'lovlar himoyalangan"
+    },
+    "methodWaitingConfirmation": "To'lov tasdiqlanishini kutamiz...",
+    "methodPleaseWait": "Oynani yopmang. 10 daqiqa davom etadi",
+    "payingBill": "Hisobni to'lash",
+    "invoiceAmount": "To'lash kerak",
+    "idTransaction": "To'lov ID:",
+    "Loading": "Yuklanyapti...",
+    "progressTransaction": {
+      "next": "Keyingisi",
+      "videoInstruction": "Video ko'rsatma",
+      "text1": "O'tkazish uchun ma'lumotlarni nusxalang",
+      "text2": "Summani nusxalang va o'tkazmani bajaring",
+      "text3": "To'lov qayta ishlanishini kuting"
+    },
+    "paymentTrouble": "To'lovda qiyinchiliklar bormi?",
+    "timer": {
+      "timeLeft": "Qolgan vaqt:"
+    },
+    "imageUploader": {
+      "saveCheck": "Operatsiya kvitansiyasini saqlang va bu yerga yuklang",
+      "optionalNotice": "Chekni yuklash majburiy emas"
+    },
+    "troubleComponent": {
+      "bankBlockedTransfer": "Bank o'tkazmani bloklayapti",
+      "bankBlockedTransferDesc1": "Agar mumkin bo'lsa, boshqa bank kartasidan o'tkazma qilishga harakat qiling.",
+      "bankBlockedTransferDesc2": "Yoki bu bitimni bekor qiling, saytga qayting va to'lovni qaytadan yarating.",
+      "cancelPayment": "Bitimni bekor qilish",
+      "wrongAmount": "Men noto'g'ri summani o'tkazdim",
+      "wrongAmountDesc1": "Agar siz ko'rsatilgan ma'lumotlar bo'yicha o'tkazma qilgan bo'lsangiz, lekin summa noto'g'ri bo'lsa — texnik qo'llab-quvvatlashga murojaat qilishingiz kerak.",
+      "wrongAmountDesc2": "Biz sizning arizangizni qo'lda qayta ishlaymiz. Operatsiya kvitansiyasini saqlang, keyinchalik kerak bo'ladi.",
+      "contactSupport": "Qo'llab-quvvatlashga murojaat qilish",
+      "howToTransfer": "O'tkazmani qanday qilishni tushunmayapman",
+      "howToTransferDesc1": "Biz siz uchun muvaffaqiyatli to'lov jarayonini bosqichma-bosqich ko'rsatadigan video ko'rsatma tayyorladik.",
+      "viewInstructions": "Ko'rsatmani ko'rish"
+    },
+    "support": {
+      "title": "Qo'llab-quvvatlashga murojaat",
+      "receipt": "Operatsiya kvitansiyasini saqlang va bu yerga yuklang",
+      "successTitle": "Biz sizning murojaatingizni oldik",
+      "successDesc": "Tez orada siz bilan texnik qo'llab-quvvatlash bog'lanadi",
+      "detailsOrderName": "Sizning bitimingizning tafsilotlari",
+      "method": "Usul",
+      "details": "Ma'lumotlar",
+      "sum": "Summa",
+      "idOrderName": "To'lov ID:",
+      "back": "Orqaga qaytish",
+      "sendSupport": " Murojaat yuborish"
+    },
+    "stateTransaction": {
+      "paymentCanceled": "Bitim bekor qilindi",
+      "paymentCanceledDesc": "Siz bitimni bekor qildingiz",
+      "paymentSucceed": "To'lov muvaffaqiyatli!",
+      "paymentSucceedDesc": "Mablag'lar sizning balansingizga o'tkaziladi",
+      "paymentExpired": "To'lov uchun vaqt tugadi",
+      "paymentExpiredDesc": "Agar siz allaqachon ma'lumotlar bo'yicha o'tkazma qilgan bo'lsangiz — ",
+      "contactSupportIfPaid": "qo'llab-quvvatlashga murojaat qiling"
+    },
+    "cardForm": {
+      "cardNumber": "Karta raqami",
+      "cardNumberPlaceholder": "0000 0000 0000 0000",
+      "expiryDate": "Muddati",
+      "expiryDatePlaceholder": "OO/YY",
+      "cvv": "CVV",
+      "cvvPlaceholder": "123",
+      "holder": "Karta egasining ismi",
+      "optional": "ixtiyoriy",
+      "holderPlaceholder": "ALI VALIYEV"
+    },
+    "instruction": {
+      "instructionBase": "To'lov ma'lumotlari",
+      "instructionSuffix": "tanlang",
+      "methods": {
+        "m2ctj": "Banking ilovangizda Karta raqami bo'yicha o'tkazish tanlang va raqamni kiriting",
+        "m2ntj": "Banking ilovangizda Telefon balansini to'ldirish tanlang va raqamni kiriting",
+        "sim": "Banking ilovangizda Telefon balansini to'ldirish tanlang va raqamni kiriting",
+        "phone_top_up": "Banking ilovangizda Telefon balansini to'ldirish tanlang va raqamni kiriting",
+        "phone_topup": "Banking ilovangizda Telefon balansini to'ldirish tanlang va raqamni kiriting",
+        "sbp": "Banking ilovangizda SPB bo'yicha o'tkazish tanlang va raqamni kiriting",
+        "c2c": "Banking ilovangizda Karta raqami bo'yicha o'tkazish tanlang va raqamni kiriting",
+        "card": "Banking ilovangizda Karta raqami bo'yicha o'tkazish tanlang va raqamni kiriting",
+        "default": "To'lov ma'lumotlari"
+      }
+    }
+  },
+  "paymentView": {
+    "amountLabel": "To'lanadigan summa",
+    "timerLabel": "To'lov vaqti",
+    "instructionsTitle": "To'lov bo'yicha ko'rsatma",
+    "info": {
+      "orderId": "Buyurtma ID",
+      "amount": "Summa",
+      "paymentId": "To'lov ID",
+      "phone": "Telefon raqami",
+      "cardNumber": "Karta raqami",
+      "bank": "Bank",
+      "recipient": "Oluvchi"
+    },
+    "methods": {
+      "sberbank": "Sberbank",
+      "alfabank": "Alfa‑Bank",
+      "otpbank": "OTP Bank",
+      "bankTransfer": "Bank o'tkazmasi",
+      "sbp": "SBP",
+      "cardTransfer": "Karta orqali o‘tkazma"
+    },
+    "defaults": {
+      "title": "To'lov",
+      "subtitle": "Xavfsiz o'tkazma"
+    },
+    "actions": {
+      "iHavePaid": "To'lovni qildim",
+      "cancel": "To'lovni bekor qilish",
+      "confirmTransfer": "O'tkazmani tasdiqlayman",
+      "quickPay": "Tezkor to'lov"
+    },
+    "states": {
+      "pending": {
+        "title": "To'lov tekshirilmoqda",
+        "description": "To'lovingiz tekshirilmoqda. Odatda bu bir necha soniyani oladi."
+      },
+      "success": {
+        "title": "To'lov tasdiqlandi",
+        "description": "To'lovingiz muvaffaqiyatli qayta ishlandi."
+      },
+      "canceled": {
+        "title": "Bitim bekor qilindi",
+        "description": "Siz bitimni bekor qildingiz."
+      },
+      "expired": {
+        "title": "To'lov muddati tugadi",
+        "description": "To'lov uchun berilgan vaqt tugadi."
+      },
+      "dispute": {
+        "title": "Qo'llab-quvvatlash so'rovi",
+        "description": "So'rovingiz qabul qilindi. Tez orada siz bilan bog'lanamiz."
+      },
+      "failed": {
+        "title": "To‘lov amalga oshmadi",
+        "description": "To‘lovni yakunlab bo‘lmadi. Qayta urinib ko‘ring yoki yordamga murojaat qiling."
+      }
+    },
+    "cardTransfer": {
+      "title": "To'lov",
+      "subtitle": "Karta orqali bank o'tkazmasi",
+      "cardLabel": "O'tkazma ma'lumotlari",
+      "bankLabel": "Qabul qiluvchi bankni tanlang",
+      "recipientLabel": "Qabul qiluvchining ismini kiriting",
+      "amountLabel": "Aynan shu summani o'tkazing:",
+      "instructions": {
+        "title": "Qo'lda qanday to'lash kerak:",
+        "copyCard": "Karta raqamini nusxalang",
+        "openApp": "Bank ilovasini oching",
+        "findTransfers": "\"O'tkazmalar\" bo'limini toping",
+        "chooseCardNumber": "\"Karta raqamiga\" bandini tanlang",
+        "pasteCard": "Nusxalangan karta raqamini kiriting",
+        "enterAmount": "Summani kiriting va \"Davom etish\" tugmasini bosing",
+        "chooseBank": "Qabul qiluvchi bankni tanlang",
+        "confirm": "O'tkazmani tasdiqlang",
+        "sber": {
+          "step1": "Telefon raqamini nusxalang",
+          "step2": "SBER ilovasini oching",
+          "step3": "«To'lovlar» → «Boshqa mamlakatga» bo'limiga o'ting",
+          "step4": "O'zbekistonni tanlang → «Karta yoki hisobga»",
+          "step5": "Telefon raqamini kiriting → Bankni tanlang",
+          "step6": "Aniq summani kiriting va «Davom etish» tugmasini bosing",
+          "step7": "O'tkazmani tasdiqlang"
+        },
+        "vtb": {
+          "step1": "Telefon raqamini nusxalang",
+          "step2": "VTB ilovasini oching",
+          "step3": "\"To'lovlar\" → \"Boshqa mamlakatga\" bo'limiga o'ting",
+          "step4": "O'zbekiston mamlakatini tanlang → \"Telefon raqamiga\"",
+          "step5": "uz_octobank bankini tanlang",
+          "step6": "Telefon raqamini kiriting yoki yopishtiring",
+          "step7": "Aniq summani kiriting → \"Davom etish\" tugmasini bosing",
+          "step8": "O'tkazmani tasdiqlang"
+        },
+        "mk_tj": {
+          "title": "To'lov bo'yicha ko'rsatma:",
+          "step1": "Ilovada «To'lovlar» → «Mobil aloqa uchun to'lov» bo'limiga o'ting",
+          "step2": "Mamlakatlar ro'yxatidan Tojikistonni tanlang va rekvizit raqamini kiriting",
+          "step3": "Kerakli mobil operatorni tanlang, summani kiriting va to'lovni boshlang",
+          "step4": "To'lovdan oldin kiritilgan ma'lumotlarning to'g'riligini tekshiring"
+        }
+      }
+    },
+    "warning": {
+      "amount": "Faqat ko‘rsatilgan summani yuboring, aks holda to‘lov hisobga tushmasligi mumkin."
+    },
+    "subtitles": {
+      "sbp": "SBP orqali o‘tkazma",
+      "c2c": "Karta orqali o‘tkazma"
+    },
+    "sbp": {
+      "step1": "Bank ilovasini oching",
+      "step2": "SBP o‘tkazmalari bo‘limiga o‘ting",
+      "step3": "Oluvchining telefon raqamini kiriting",
+      "step4": "O‘tkazmani tasdiqlang"
+    },
+    "c2c": {
+      "step1": "Bank ilovasini oching",
+      "step2": "Karta orqali o‘tkazma bo‘limiga o‘ting",
+      "step3": "Oluvchining karta raqamini kiriting",
+      "step4": "Summani kiriting va o‘tkazmani tasdiqlang"
+    },
+    "buttons": {
+      "openInApp": "Ilovada ochish",
+      "openInBrowser": "Brauzerda ochish"
+    },
+    "receiptUpload": {
+      "title": "To‘lovingiz tezroq hisobga olinishi uchun чекni yuklashingiz mumkin (ixtiyoriy).",
+      "button": "Fayl biriktirish",
+      "uploading": "Yuklanmoqda..."
+    }
+  }
+}
