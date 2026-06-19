@@ -490,6 +490,38 @@ class TelegramDisputeService:
         return TelegramGateway.send_message(chat_id, text)
 
     @staticmethod
+    def notify_client_receipt(payment):
+        merchant = getattr(payment, "merchant", None)
+        chat_id = str(getattr(merchant, "dispute_telegram_chat_id", "") or "").strip()
+        receipt = getattr(payment, "receipt", None)
+        if not chat_id or not receipt:
+            return False
+
+        text = (
+            "Клиент предоставил чек по заявке\n"
+            f"ID Calypso: {payment.payment_id}\n"
+            f"ID транзакции мерча: {payment.merchant_order_id or '—'}\n"
+            f"Сумма: {payment.amount} {payment.currency or ''}"
+        )
+        try:
+            receipt.open("rb")
+            content = receipt.read()
+        except Exception:
+            logger.exception("Failed to read receipt for payment_id=%s", payment.payment_id)
+            return TelegramGateway.send_message(chat_id, text)
+        finally:
+            try:
+                receipt.close()
+            except Exception:
+                pass
+
+        filename = Path(getattr(receipt, "name", "") or f"{payment.payment_id}-receipt.bin").name
+        mime_type, _ = mimetypes.guess_type(filename)
+        if mime_type and mime_type.startswith("image/"):
+            return TelegramGateway.send_photo(chat_id, content, filename=filename, caption=text)
+        return TelegramGateway.send_document(chat_id, content, filename=filename, caption=text)
+
+    @staticmethod
     def notify_dispute_success(payment):
         merchant = getattr(payment, "merchant", None)
         chat_id = str(getattr(merchant, "dispute_telegram_chat_id", "") or "").strip()

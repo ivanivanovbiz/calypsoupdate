@@ -1,0 +1,1065 @@
+<!doctype html>
+<html lang="ru">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Pulsar Admin</title>
+    <style>
+      @import url('https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=Manrope:wght@400;500;600;700&display=swap');
+
+      :root {
+        color-scheme: dark;
+        --bg: #0a0c10;
+        --panel: #141824;
+        --panel-2: #1b2030;
+        --text: #eef2ff;
+        --muted: #9aa4b2;
+        --accent: #7bff6b;
+        --accent-2: #54d4ff;
+        --danger: #ff5a5a;
+        --border: rgba(148, 163, 184, 0.22);
+        --shadow: 0 18px 40px rgba(0, 0, 0, 0.35);
+      }
+      * { box-sizing: border-box; }
+      body {
+        margin: 0;
+        font-family: 'Space Grotesk', 'Manrope', system-ui, -apple-system, "Segoe UI", Arial, sans-serif;
+        background: var(--bg);
+        color: var(--text);
+      }
+      body::before {
+        content: '';
+        position: fixed;
+        inset: 0;
+        background:
+          radial-gradient(900px 600px at 10% -10%, rgba(84, 212, 255, 0.14), transparent 60%),
+          radial-gradient(1000px 700px at 110% 10%, rgba(123, 255, 107, 0.12), transparent 60%),
+          radial-gradient(700px 400px at 50% 120%, rgba(152, 89, 255, 0.1), transparent 60%),
+          repeating-linear-gradient(120deg, rgba(255, 255, 255, 0.02) 0 1px, transparent 1px 6px);
+        pointer-events: none;
+        z-index: 0;
+      }
+      body > * {
+        position: relative;
+        z-index: 1;
+      }
+      header {
+        padding: 18px 28px;
+        border-bottom: 1px solid var(--border);
+        background: rgba(10, 12, 16, 0.85);
+        backdrop-filter: blur(12px);
+        display: flex;
+        align-items: center;
+        gap: 16px;
+        justify-content: space-between;
+      }
+      .title {
+        font-size: 20px;
+        font-weight: 700;
+        letter-spacing: -0.02em;
+      }
+      .controls {
+        display: flex;
+        gap: 10px;
+        align-items: center;
+      }
+      select, input, textarea, button {
+        font: inherit;
+      }
+      button {
+        background: var(--panel-2);
+        border: 1px solid var(--border);
+        color: var(--text);
+        padding: 8px 12px;
+        border-radius: 12px;
+        cursor: pointer;
+        box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.03);
+      }
+      button.primary {
+        background: linear-gradient(135deg, var(--accent) 0%, #38f8a8 100%);
+        color: #0b0c0f;
+        font-weight: 700;
+      }
+      button.danger {
+        background: rgba(255, 90, 90, 0.14);
+        border-color: rgba(255, 90, 90, 0.6);
+        color: #ff9b9b;
+      }
+      main {
+        padding: 28px 24px 60px;
+        display: grid;
+        gap: 20px;
+      }
+      .card {
+        background: linear-gradient(180deg, rgba(20, 24, 36, 0.96) 0%, rgba(16, 20, 32, 0.92) 100%);
+        border: 1px solid var(--border);
+        border-radius: 18px;
+        padding: 18px;
+        box-shadow: var(--shadow);
+      }
+      .card h2 {
+        margin: 0 0 12px;
+        font-size: 18px;
+        letter-spacing: -0.01em;
+      }
+      .grid-2 {
+        display: grid;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 12px;
+      }
+      label {
+        display: block;
+        font-size: 12px;
+        color: var(--muted);
+        margin-bottom: 6px;
+      }
+      input, textarea, select {
+        width: 100%;
+        background: rgba(12, 16, 24, 0.9);
+        border: 1px solid rgba(148, 163, 184, 0.28);
+        color: var(--text);
+        padding: 9px 12px;
+        border-radius: 12px;
+        box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.03);
+      }
+      textarea { min-height: 70px; resize: vertical; }
+      .row {
+        display: grid;
+        grid-template-columns: 130px 1fr;
+        gap: 12px;
+        align-items: start;
+        margin-bottom: 10px;
+      }
+      .table {
+        width: 100%;
+        border-collapse: collapse;
+      }
+      .table th, .table td {
+        border-bottom: 1px solid var(--border);
+        padding: 8px;
+        text-align: left;
+        font-size: 13px;
+      }
+      .table th { color: var(--muted); font-weight: 600; }
+      .badge {
+        display: inline-flex;
+        align-items: center;
+        gap: 6px;
+        padding: 4px 10px;
+        border-radius: 999px;
+        background: rgba(123, 255, 107, 0.12);
+        color: var(--accent);
+        font-size: 12px;
+        border: 1px solid rgba(123, 255, 107, 0.25);
+      }
+      .status {
+        font-size: 12px;
+        color: var(--muted);
+      }
+      .flow-grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fill, minmax(320px, 1fr));
+        gap: 12px;
+      }
+      .flow-card {
+        background: linear-gradient(180deg, rgba(23, 29, 43, 0.95) 0%, rgba(17, 21, 33, 0.9) 100%);
+        border: 1px solid var(--border);
+        border-radius: 16px;
+        padding: 14px;
+      }
+      .flow-card h3 {
+        margin: 0 0 10px;
+        font-size: 15px;
+      }
+      .flow-card .danger {
+        width: 100%;
+        margin-top: 14px;
+      }
+      .geo-list {
+        display: grid;
+        gap: 10px;
+      }
+      .geo-item {
+        background: var(--panel-2);
+        border: 1px solid var(--border);
+        border-radius: 12px;
+        padding: 10px;
+      }
+      .inline {
+        display: inline-flex;
+        align-items: center;
+        gap: 8px;
+      }
+      .help {
+        font-size: 12px;
+        color: var(--muted);
+      }
+      .builder {
+        margin-top: 14px;
+        padding-top: 12px;
+        border-top: 1px solid var(--border);
+      }
+      .builder-list {
+        display: grid;
+        gap: 8px;
+        margin-top: 8px;
+      }
+      .builder-item {
+        display: flex;
+        align-items: center;
+        gap: 8px;
+        padding: 8px 10px;
+        border-radius: 10px;
+        border: 1px solid rgba(148, 163, 184, 0.2);
+        background: rgba(16, 20, 30, 0.9);
+        cursor: grab;
+        min-width: 0;
+      }
+      .builder-item.dragging {
+        opacity: 0.45;
+      }
+      .builder-handle {
+        color: var(--muted);
+        font-size: 14px;
+        cursor: grab;
+      }
+      .builder-label {
+        font-size: 12px;
+        font-weight: 600;
+        flex: 1 1 auto;
+        min-width: 0;
+      }
+      .builder-toggle {
+        margin-left: auto;
+        flex-shrink: 0;
+      }
+      .text-grid {
+        display: grid;
+        gap: 10px;
+        grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+        margin-top: 10px;
+      }
+      .details {
+        margin-top: 12px;
+        border-top: 1px solid var(--border);
+        padding-top: 8px;
+      }
+      .details > summary {
+        cursor: pointer;
+        font-weight: 600;
+        font-size: 13px;
+        color: var(--text);
+        list-style: none;
+      }
+      .details > summary::-webkit-details-marker {
+        display: none;
+      }
+      .details > summary::before {
+        content: '▸';
+        display: inline-block;
+        margin-right: 8px;
+        color: var(--muted);
+        transition: transform 0.2s ease;
+      }
+      .details[open] > summary::before {
+        transform: rotate(90deg);
+      }
+      .details[open] > summary {
+        margin-bottom: 8px;
+      }
+      .preview-wrap {
+        display: flex;
+        justify-content: center;
+      }
+      .preview-scale {
+        width: 380px;
+        transform: scale(0.9);
+        transform-origin: top center;
+      }
+      .method-row.is-active {
+        background: #1b1f27;
+      }
+      .preview-shell {
+        background: #171a20;
+        border: 1px solid var(--border);
+        border-radius: 22px;
+        padding: 22px;
+        max-width: 520px;
+        box-shadow: 0 16px 40px rgba(0,0,0,0.4);
+      }
+      .preview-header {
+        text-align: center;
+        margin-bottom: 16px;
+      }
+      .preview-title {
+        font-size: 20px;
+        font-weight: 700;
+      }
+      .preview-subtitle {
+        font-size: 14px;
+        color: var(--muted);
+        margin-top: 4px;
+      }
+      .preview-amount {
+        font-size: 36px;
+        font-weight: 800;
+        text-align: center;
+        margin: 16px 0 10px;
+      }
+      .preview-timer {
+        display: flex;
+        justify-content: space-between;
+        background: #1f2430;
+        border: 1px solid var(--border);
+        padding: 10px 14px;
+        border-radius: 14px;
+        font-size: 13px;
+        color: var(--muted);
+      }
+      .preview-warning {
+        margin-top: 10px;
+        padding: 12px 14px;
+        border-radius: 14px;
+        background: rgba(255, 90, 90, 0.12);
+        border: 1px solid rgba(255, 90, 90, 0.3);
+        font-size: 13px;
+        color: #ff9b9b;
+      }
+      .preview-qr {
+        margin: 14px auto 0;
+        width: 180px;
+        height: 180px;
+        border-radius: 18px;
+        background: repeating-linear-gradient(135deg, #2a2f38 0 10px, #1c2027 10px 20px);
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        color: var(--muted);
+        font-size: 12px;
+      }
+      .preview-details {
+        margin-top: 14px;
+        background: #1f2430;
+        border: 1px solid var(--border);
+        border-radius: 16px;
+        padding: 14px;
+        display: grid;
+        gap: 10px;
+        font-size: 13px;
+      }
+      .preview-row {
+        display: flex;
+        justify-content: space-between;
+        gap: 12px;
+      }
+      .preview-row strong {
+        font-weight: 700;
+      }
+      .preview-button {
+        width: 100%;
+        margin-top: 14px;
+        padding: 14px;
+        border-radius: 16px;
+        border: none;
+        font-weight: 700;
+        cursor: pointer;
+      }
+      .preview-cancel {
+        text-align: center;
+        font-size: 12px;
+        color: var(--muted);
+        margin-top: 8px;
+      }
+      .preview-instructions {
+        margin-top: 16px;
+        background: #1c2027;
+        border-radius: 16px;
+        padding: 14px;
+        border: 1px solid var(--border);
+        font-size: 13px;
+        color: var(--muted);
+        display: grid;
+        gap: 6px;
+      }
+      .accent-green { color: #63db37; }
+      .accent-blue { color: #49a2ff; }
+      .accent-red { color: #ff5a5a; }
+      .accent-yellow { color: #f6c453; }
+      .btn-green { background: #63db37; color: #0b0c0f; }
+      .btn-blue { background: #2d7dff; color: #fff; }
+      .btn-red { background: #ff5a5a; color: #0b0c0f; }
+      .btn-yellow { background: #f6c453; color: #0b0c0f; }
+    </style>
+  </head>
+  <body>
+    <header>
+      <div class="title">Pulsar Admin</div>
+      <div class="controls">
+        <span class="badge" id="envBadge">draft</span>
+        <select id="envSelect">
+          <option value="draft">Draft (test)</option>
+          <option value="published">Published (prod)</option>
+        </select>
+        <button id="reloadBtn">Обновить</button>
+        <button id="saveBtn" class="primary">Сохранить draft</button>
+        <button id="publishBtn">Опубликовать</button>
+      </div>
+    </header>
+
+    <main>
+      <div class="card">
+        <h2>Глобальные настройки</h2>
+        <div class="grid-2">
+          <div>
+            <label>Описание ожидания</label>
+            <input id="pendingDescription" type="text" />
+          </div>
+        </div>
+        <div style="margin-top:12px;">
+          <label>Предупреждение</label>
+          <textarea id="warningText"></textarea>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="inline" style="justify-content: space-between; width:100%;">
+          <h2>Методы</h2>
+          <button id="addMethodBtn">Добавить метод</button>
+        </div>
+        <table class="table" id="methodsTable">
+          <thead>
+            <tr>
+              <th>ID</th>
+              <th>Название</th>
+              <th>Вкл</th>
+              <th>Flow</th>
+              <th>Язык</th>
+              <th>Match (method)</th>
+              <th>Таймер (сек)</th>
+              <th></th>
+            </tr>
+          </thead>
+          <tbody></tbody>
+        </table>
+        <div class="help">Match — список значений `method`, через запятую. Можно использовать * в конце (например: sbp*).</div>
+      </div>
+
+      <div class="card">
+        <h2>Превью выбранного метода</h2>
+        <div id="flowPreview"></div>
+      </div>
+
+      <div class="card">
+        <div class="inline" style="justify-content: space-between; width:100%;">
+          <h2>Flows</h2>
+          <button id="addFlowBtn">Добавить flow</button>
+        </div>
+        <div class="flow-grid" id="flowsGrid"></div>
+      </div>
+
+      <div class="card">
+        <div class="inline" style="justify-content: space-between; width:100%;">
+          <h2>Geo → методы</h2>
+          <button id="addGeoBtn">Добавить geo</button>
+        </div>
+        <div class="geo-list" id="geoList"></div>
+        <div class="help">Это только фильтр, на логику чекоута не влияет.</div>
+      </div>
+
+      <div class="status" id="status"></div>
+    </main>
+
+    <script>
+      const envSelect = document.getElementById('envSelect');
+      const envBadge = document.getElementById('envBadge');
+      const statusEl = document.getElementById('status');
+
+      const warningTextEl = document.getElementById('warningText');
+      const pendingDescriptionEl = document.getElementById('pendingDescription');
+
+      const methodsTableBody = document.querySelector('#methodsTable tbody');
+      const flowsGrid = document.getElementById('flowsGrid');
+      const geoList = document.getElementById('geoList');
+      const flowPreview = document.getElementById('flowPreview');
+
+      const deeplinkOptions = [
+        { value: 'none', label: 'Без диплинка' },
+        { value: 'auto', label: 'Авто (по методу/банку)' },
+        { value: 'sber', label: 'Сбербанк' },
+        { value: 'tinkoff', label: 'Т-Банк' },
+        { value: 'alfa', label: 'Альфа-Банк' },
+        { value: 'vtb', label: 'ВТБ' },
+        { value: 'otp', label: 'ОТП' },
+        { value: 'mercadopago', label: 'Mercado Pago' },
+      ];
+
+      const METHOD_LANG_OPTIONS = [
+        { value: '', label: 'Авто' },
+        { value: 'ru', label: 'RU' },
+        { value: 'kz', label: 'KZ' },
+        { value: 'uz', label: 'UZ' },
+        { value: 'en', label: 'EN' },
+        { value: 'tr', label: 'TR' },
+        { value: 'az', label: 'AZ' },
+        { value: 'es', label: 'ES' },
+        { value: 'ko', label: 'KO' },
+        { value: 'pt', label: 'PT' },
+        { value: 'hi', label: 'HI' },
+        { value: 'tg', label: 'TG' },
+        { value: 'ky', label: 'KY' },
+      ];
+
+      const BLOCK_LIBRARY = [
+        { id: 'amount', label: 'Сумма' },
+        { id: 'methodBadge', label: 'Бейдж метода' },
+        { id: 'timer', label: 'Таймер' },
+        { id: 'qr', label: 'QR' },
+        { id: 'warning', label: 'Предупреждение' },
+        { id: 'info', label: 'Реквизиты' },
+        { id: 'deeplink', label: 'Кнопка банка' },
+        { id: 'actions', label: 'Кнопки оплаты' },
+        { id: 'instructions', label: 'Инструкция' },
+      ];
+
+      const DEFAULT_BLOCKS = BLOCK_LIBRARY.map((block) => ({
+        id: block.id,
+        enabled: true,
+      }));
+
+      let currentConfig = null;
+      let selectedMethodIndex = 0;
+
+      function setStatus(text) {
+        statusEl.textContent = text || '';
+      }
+
+      function normalizeList(value) {
+        return value
+          .split(',')
+          .map((item) => item.trim())
+          .filter(Boolean);
+      }
+
+      function collectConfigFromForm() {
+        const warningText = warningTextEl.value || '';
+        const pendingDescription = pendingDescriptionEl.value || '';
+
+        const methods = Array.from(methodsTableBody.querySelectorAll('tr')).map((row) => {
+          const id = row.querySelector('[data-field="id"]').value.trim();
+          const label = row.querySelector('[data-field="label"]').value.trim();
+          const enabled = row.querySelector('[data-field="enabled"]').checked;
+          const flow = row.querySelector('[data-field="flow"]').value.trim();
+          const language = row.querySelector('[data-field="language"]')?.value.trim();
+          const timerSecondsValue = Number(row.querySelector('[data-field="timerSeconds"]')?.value || 0);
+          const match = normalizeList(row.querySelector('[data-field="match"]').value || '');
+          return {
+            id,
+            label,
+            enabled,
+            flow,
+            match,
+            ...(language ? { language } : {}),
+            ...(timerSecondsValue ? { timerSeconds: timerSecondsValue } : {}),
+          };
+        });
+
+        const flows = {};
+        Array.from(flowsGrid.querySelectorAll('.flow-card')).forEach((card) => {
+          const id = card.querySelector('[data-field="flowId"]').value.trim();
+          if (!id) return;
+          const blocks = Array.from(card.querySelectorAll('[data-block-id]')).map((item) => {
+            const enabledInput = item.querySelector('[data-block-enabled]');
+            return {
+              id: item.dataset.blockId,
+              enabled: enabledInput ? enabledInput.checked : true,
+            };
+          });
+          const texts = {
+            amountLabel: card.querySelector('[data-field="text-amountLabel"]').value.trim(),
+            timerLabel: card.querySelector('[data-field="text-timerLabel"]').value.trim(),
+            warningText: card.querySelector('[data-field="text-warningText"]').value.trim(),
+            confirmLabel: card.querySelector('[data-field="text-confirmLabel"]').value.trim(),
+            cancelLabel: card.querySelector('[data-field="text-cancelLabel"]').value.trim(),
+            instructionsTitle: card.querySelector('[data-field="text-instructionsTitle"]').value.trim(),
+            deeplinkLabel: card.querySelector('[data-field="text-deeplinkLabel"]').value.trim(),
+            methodBadgeLabel: card.querySelector('[data-field="text-methodBadgeLabel"]').value.trim(),
+            infoPrimaryLabel: card.querySelector('[data-field="text-infoPrimaryLabel"]').value.trim(),
+            infoBankLabel: card.querySelector('[data-field="text-infoBankLabel"]').value.trim(),
+            infoRecipientLabel: card.querySelector('[data-field="text-infoRecipientLabel"]').value.trim(),
+            infoAmountLabel: card.querySelector('[data-field="text-infoAmountLabel"]').value.trim(),
+            infoPaymentIdLabel: card.querySelector('[data-field="text-infoPaymentIdLabel"]').value.trim(),
+          };
+          const instructions = (card.querySelector('[data-field="instructions"]').value || '')
+            .split('\n')
+            .map((line) => line.trim())
+            .filter(Boolean);
+          flows[id] = {
+            title: card.querySelector('[data-field="title"]').value,
+            subtitle: card.querySelector('[data-field="subtitle"]').value,
+            instructions,
+            showQr: card.querySelector('[data-field="showQr"]').checked,
+            showInstructions: card.querySelector('[data-field="showInstructions"]').checked,
+            showMethodBadge: card.querySelector('[data-field="showMethodBadge"]').checked,
+            accentTheme: card.querySelector('[data-field="accentTheme"]').value,
+            deeplinkBank: card.querySelector('[data-field="deeplinkBank"]').value,
+            blocks,
+            texts,
+          };
+        });
+
+        const geoGroups = Array.from(geoList.querySelectorAll('.geo-item')).map((item) => {
+          const id = item.querySelector('[data-field="geoId"]').value.trim();
+          const label = item.querySelector('[data-field="geoLabel"]').value.trim();
+          const methodsRaw = item.querySelector('[data-field="geoMethods"]').value || '';
+          const methods = normalizeList(methodsRaw);
+          return { id, label, methods };
+        });
+
+        return {
+          warningText,
+          pendingDescription,
+          methods,
+          flows,
+          geoGroups,
+        };
+      }
+
+      function renderMethods(methods, flowOptions) {
+        methodsTableBody.innerHTML = methods
+          .map(
+            (m, idx) => `
+            <tr data-index="${idx}" class="method-row ${idx === selectedMethodIndex ? 'is-active' : ''}">
+              <td><input data-field="id" value="${m.id || ''}" /></td>
+              <td><input data-field="label" value="${m.label || ''}" /></td>
+              <td><input data-field="enabled" type="checkbox" ${m.enabled ? 'checked' : ''} /></td>
+              <td>
+                <select data-field="flow">
+                  ${flowOptions.map((f) => `<option value="${f}" ${m.flow === f ? 'selected' : ''}>${f}</option>`).join('')}
+                </select>
+              </td>
+              <td>
+                <select data-field="language">
+                  ${METHOD_LANG_OPTIONS.map((opt) => `<option value="${opt.value}" ${String(m.language || '').toLowerCase() === opt.value ? 'selected' : ''}>${opt.label}</option>`).join('')}
+                </select>
+              </td>
+              <td><input data-field="match" value="${(m.match || []).join(', ')}" /></td>
+              <td><input data-field="timerSeconds" type="number" min="60" step="30" value="${m.timerSeconds || ''}" placeholder="900" /></td>
+              <td><button class="danger" data-action="remove-method">Удалить</button></td>
+            </tr>
+          `
+          )
+          .join('');
+      }
+
+      function normalizeBlocks(blocks) {
+        if (!Array.isArray(blocks) || blocks.length === 0) {
+          return DEFAULT_BLOCKS.slice();
+        }
+        const seen = new Set();
+        const normalized = blocks
+          .map((b) => ({ id: b.id, enabled: b.enabled !== false }))
+          .filter((b) => b.id && !seen.has(b.id) && (seen.add(b.id) || true));
+        // Добавляем недостающие блоки в конец
+        BLOCK_LIBRARY.forEach((b) => {
+          if (!seen.has(b.id)) {
+            normalized.push({ id: b.id, enabled: true });
+          }
+        });
+        return normalized;
+      }
+
+      function renderFlows(flows) {
+        const flowIds = Object.keys(flows || {});
+        flowsGrid.innerHTML = flowIds
+          .map((id) => {
+            const flow = flows[id] || {};
+            const deeplinkValue = flow.deeplinkBank || 'none';
+            const blocks = normalizeBlocks(flow.blocks || []);
+            const texts = flow.texts || {};
+            return `
+              <div class="flow-card">
+                <h3>${id}</h3>
+                <div class="row">
+                  <label>Flow ID</label>
+                  <input data-field="flowId" value="${id}" />
+                </div>
+                <div class="row">
+                  <label>Заголовок</label>
+                  <input data-field="title" value="${flow.title || ''}" />
+                </div>
+                <div class="row">
+                  <label>Подзаголовок</label>
+                  <input data-field="subtitle" value="${flow.subtitle || ''}" />
+                </div>
+                <div class="row">
+                  <label>Инструкции (по строкам)</label>
+                  <textarea data-field="instructions">${(flow.instructions || []).join('\n')}</textarea>
+                </div>
+                <div class="row">
+                  <label>Показать QR</label>
+                  <input data-field="showQr" type="checkbox" ${flow.showQr ? 'checked' : ''} />
+                </div>
+                <div class="row">
+                  <label>Показать инструкции</label>
+                  <input data-field="showInstructions" type="checkbox" ${flow.showInstructions ? 'checked' : ''} />
+                </div>
+                <div class="row">
+                  <label>Показать бейдж</label>
+                  <input data-field="showMethodBadge" type="checkbox" ${flow.showMethodBadge ? 'checked' : ''} />
+                </div>
+                <div class="row">
+                  <label>Акцент</label>
+                  <select data-field="accentTheme">
+                    ${['green', 'blue', 'red', 'yellow'].map((theme) => `<option value="${theme}" ${flow.accentTheme === theme ? 'selected' : ''}>${theme}</option>`).join('')}
+                  </select>
+                </div>
+                <div class="row">
+                  <label>Диплинк</label>
+                  <select data-field="deeplinkBank">
+                    ${deeplinkOptions
+                      .map((opt) => `<option value="${opt.value}" ${deeplinkValue === opt.value ? 'selected' : ''}>${opt.label}</option>`)
+                      .join('')}
+                  </select>
+                </div>
+                <details class="details" open>
+                  <summary>Блоки</summary>
+                  <div class="builder-list" data-field="blocks">
+                    ${blocks
+                      .map(
+                        (block) => `
+                      <div class="builder-item" data-block-id="${block.id}">
+                        <span class="builder-handle">⋮⋮</span>
+                        <span class="builder-label">${BLOCK_LIBRARY.find((b) => b.id === block.id)?.label || block.id}</span>
+                        <label class="builder-toggle inline">
+                          <input type="checkbox" data-block-enabled ${block.enabled ? 'checked' : ''} />
+                          <span class="help">вкл</span>
+                        </label>
+                      </div>
+                    `
+                      )
+                      .join('')}
+                  </div>
+                </details>
+                <details class="details">
+                  <summary>Тексты</summary>
+                  <div class="text-grid">
+                    <div>
+                      <label>Сумма (лейбл)</label>
+                      <input data-field="text-amountLabel" value="${texts.amountLabel || ''}" />
+                    </div>
+                    <div>
+                      <label>Таймер (лейбл)</label>
+                      <input data-field="text-timerLabel" value="${texts.timerLabel || ''}" />
+                    </div>
+                    <div>
+                      <label>Предупреждение</label>
+                      <input data-field="text-warningText" value="${texts.warningText || ''}" />
+                    </div>
+                    <div>
+                      <label>Кнопка «Я оплатил»</label>
+                      <input data-field="text-confirmLabel" value="${texts.confirmLabel || ''}" />
+                    </div>
+                    <div>
+                      <label>Кнопка «Отменить»</label>
+                      <input data-field="text-cancelLabel" value="${texts.cancelLabel || ''}" />
+                    </div>
+                    <div>
+                      <label>Инструкция (заголовок)</label>
+                      <input data-field="text-instructionsTitle" value="${texts.instructionsTitle || ''}" />
+                    </div>
+                    <div>
+                      <label>Кнопка банка</label>
+                      <input data-field="text-deeplinkLabel" value="${texts.deeplinkLabel || ''}" />
+                    </div>
+                    <div>
+                      <label>Бейдж метода</label>
+                      <input data-field="text-methodBadgeLabel" value="${texts.methodBadgeLabel || ''}" />
+                    </div>
+                    <div>
+                      <label>Реквизит (лейбл)</label>
+                      <input data-field="text-infoPrimaryLabel" value="${texts.infoPrimaryLabel || ''}" />
+                    </div>
+                    <div>
+                      <label>Банк (лейбл)</label>
+                      <input data-field="text-infoBankLabel" value="${texts.infoBankLabel || ''}" />
+                    </div>
+                    <div>
+                      <label>Получатель (лейбл)</label>
+                      <input data-field="text-infoRecipientLabel" value="${texts.infoRecipientLabel || ''}" />
+                    </div>
+                    <div>
+                      <label>Сумма (лейбл)</label>
+                      <input data-field="text-infoAmountLabel" value="${texts.infoAmountLabel || ''}" />
+                    </div>
+                    <div>
+                      <label>ID платежа (лейбл)</label>
+                      <input data-field="text-infoPaymentIdLabel" value="${texts.infoPaymentIdLabel || ''}" />
+                    </div>
+                  </div>
+                </details>
+                <button class="danger" data-action="remove-flow">Удалить flow</button>
+              </div>
+            `;
+          })
+          .join('');
+      }
+
+      function renderGeoGroups(geoGroups) {
+        geoList.innerHTML = (geoGroups || [])
+          .map(
+            (g) => `
+            <div class="geo-item">
+              <div class="row">
+                <label>Geo ID</label>
+                <input data-field="geoId" value="${g.id || ''}" />
+              </div>
+              <div class="row">
+                <label>Название</label>
+                <input data-field="geoLabel" value="${g.label || ''}" />
+              </div>
+              <div class="row">
+                <label>Методы (id через запятую)</label>
+                <input data-field="geoMethods" value="${(g.methods || []).join(', ')}" />
+              </div>
+              <button class="danger" data-action="remove-geo">Удалить geo</button>
+            </div>
+          `
+          )
+          .join('');
+      }
+
+      function renderConfig(config) {
+        currentConfig = config;
+        envBadge.textContent = envSelect.value;
+        warningTextEl.value = config.warningText || '';
+        pendingDescriptionEl.value = config.pendingDescription || '';
+
+        const flowIds = Object.keys(config.flows || {});
+        renderMethods(config.methods || [], flowIds);
+        renderFlows(config.flows || {});
+        renderGeoGroups(config.geoGroups || []);
+        renderPreviewForIndex(selectedMethodIndex);
+      }
+
+      function escapeHtml(value) {
+        return String(value || '')
+          .replace(/&/g, '&amp;')
+          .replace(/</g, '&lt;')
+          .replace(/>/g, '&gt;')
+          .replace(/"/g, '&quot;')
+          .replace(/'/g, '&#039;');
+      }
+
+      function formatTimer(seconds) {
+        const s = Math.max(0, Number(seconds || 0));
+        const mm = String(Math.floor(s / 60)).padStart(2, '0');
+        const ss = String(s % 60).padStart(2, '0');
+        return `${mm}:${ss}`;
+      }
+
+      function renderPreviewForIndex(index) {
+        if (!currentConfig || !flowPreview) return;
+        const methods = currentConfig.methods || [];
+        if (!methods.length) {
+          flowPreview.innerHTML = '<div class="help">Нет методов для превью</div>';
+          return;
+        }
+        const safeIndex = Math.max(0, Math.min(index, methods.length - 1));
+        const method = methods[safeIndex];
+        const flow = (currentConfig.flows || {})[method.flow] || {};
+
+        const accent = flow.accentTheme || 'green';
+        const amount = '12 345';
+        const currency = '₽';
+        const timerSeconds = Number(method.timerSeconds || 0) || Number(flow.timerSeconds || 0) || currentConfig.timerSeconds || 900;
+        const timer = formatTimer(timerSeconds);
+        const warningText = flow.texts?.warningText || currentConfig.warningText || 'Переводите только указанную сумму, иначе платёж может не зачислиться.';
+        const instructions = flow.instructions || [];
+        const flowKey = String(method.flow || '').toLowerCase();
+        const methodKey = String(method.id || '').toLowerCase();
+        const isCard = flowKey.includes('c2c') || flowKey.includes('card') || methodKey.includes('c2c');
+        const isPhone = flowKey.includes('sbp') || flowKey.includes('sim') || methodKey.includes('sbp') || methodKey.includes('sim') || methodKey.includes('apay');
+        const requisitLabel = flow.texts?.infoPrimaryLabel || (isCard ? 'Номер карты' : 'Номер телефона');
+        const requisitValue = isCard ? '5536 9134 1234 5678' : '+7 900 000 00 00';
+        const bankName = methodKey.includes('apay') ? 'Альфа-Банк' : 'Тест Банк';
+        const blocks = Array.isArray(flow.blocks) && flow.blocks.length
+          ? flow.blocks.filter((b) => b && b.enabled !== false).map((b) => b.id)
+          : DEFAULT_BLOCKS.map((b) => b.id);
+        const amountLabel = flow.texts?.amountLabel || 'Сумма к оплате';
+        const timerLabel = flow.texts?.timerLabel || 'Время до оплаты';
+        const instructionsTitle = flow.texts?.instructionsTitle || 'Инструкция по оплате';
+        const confirmLabel = flow.texts?.confirmLabel || 'Я оплатил';
+        const cancelLabel = flow.texts?.cancelLabel || 'Отменить платёж';
+        const deeplinkLabel = flow.texts?.deeplinkLabel || 'Открыть в приложении';
+        const bankLabel = flow.texts?.infoBankLabel || 'Банк';
+        const recipientLabel = flow.texts?.infoRecipientLabel || 'Получатель';
+        const amountInfoLabel = flow.texts?.infoAmountLabel || 'Сумма';
+        const idLabel = flow.texts?.infoPaymentIdLabel || 'ID платежа';
+
+        const blockHtml = {
+          amount: `
+            <div class="preview-amount accent-${accent}">${amount} ${currency}</div>
+          `,
+          methodBadge: flow.showMethodBadge ? `<div class="preview-subtitle">${escapeHtml(flow.texts?.methodBadgeLabel || method.label || '')}</div>` : '',
+          timer: `
+            <div class="preview-timer">
+              <span>${escapeHtml(timerLabel)}</span>
+              <span>${timer}</span>
+            </div>
+          `,
+          warning: `<div class="preview-warning">${escapeHtml(warningText)}</div>`,
+          qr: flow.showQr ? `<div class="preview-qr">QR</div>` : '',
+          info: `
+            <div class="preview-details">
+              <div class="preview-row"><span>${escapeHtml(requisitLabel)}</span><strong>${requisitValue}</strong></div>
+              <div class="preview-row"><span>${escapeHtml(bankLabel)}</span><strong>${bankName}</strong></div>
+              <div class="preview-row"><span>${escapeHtml(recipientLabel)}</span><strong>Иванов Иван</strong></div>
+              <div class="preview-row"><span>${escapeHtml(amountInfoLabel)}</span><strong class="accent-${accent}">${amount} ${currency}</strong></div>
+              <div class="preview-row"><span>${escapeHtml(idLabel)}</span><strong>p0...test</strong></div>
+            </div>
+          `,
+          deeplink: `<button class="preview-button btn-${accent}">${escapeHtml(deeplinkLabel)}</button>`,
+          actions: `
+            <button class="preview-button btn-${accent}">${escapeHtml(confirmLabel)}</button>
+            <div class="preview-cancel">${escapeHtml(cancelLabel)}</div>
+          `,
+          instructions: flow.showInstructions && instructions.length
+            ? `<div class="preview-instructions">
+                <strong style="font-size:12px">${escapeHtml(instructionsTitle)}</strong>
+                ${instructions.map((line) => `<div>• ${escapeHtml(line)}</div>`).join('')}
+              </div>`
+            : '',
+        };
+
+        const renderedBlocks = blocks.map((id) => blockHtml[id] || '').join('');
+
+        flowPreview.innerHTML = `
+          <div class="preview-wrap">
+            <div class="preview-scale">
+              <div class="preview-shell">
+                <div class="preview-header">
+                  <div class="preview-title">${escapeHtml(flow.title || 'Оплата')}</div>
+                  <div class="preview-subtitle">${escapeHtml(flow.subtitle || method.label || '')}</div>
+                </div>
+                <div style="text-align:center; font-size:12px; color:var(--muted); margin-bottom:6px;">
+                  ${escapeHtml(amountLabel)}
+                </div>
+                ${renderedBlocks}
+              </div>
+            </div>
+          </div>
+        `;
+      }
+
+      async function loadConfig() {
+        const env = envSelect.value;
+        envBadge.textContent = env;
+        setStatus('Загрузка...');
+        const res = await fetch(`/api/config?env=${env}`);
+        const data = await res.json();
+        renderConfig(data.config || {});
+        setStatus(`Загружено: ${data.env}`);
+      }
+
+      async function saveDraft() {
+        setStatus('Сохранение...');
+        const payload = collectConfigFromForm();
+        const res = await fetch('/api/config?env=draft', {
+          method: 'PUT',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify(payload),
+        });
+        if (!res.ok) {
+          setStatus('Ошибка сохранения');
+          return;
+        }
+        setStatus('Draft сохранён');
+      }
+
+      async function publishConfig() {
+        setStatus('Публикация...');
+        const res = await fetch('/api/config/publish', { method: 'POST' });
+        if (!res.ok) {
+          setStatus('Ошибка публикации');
+          return;
+        }
+        setStatus('Опубликовано');
+      }
+
+      document.getElementById('reloadBtn').addEventListener('click', loadConfig);
+      document.getElementById('saveBtn').addEventListener('click', saveDraft);
+      document.getElementById('publishBtn').addEventListener('click', publishConfig);
+      envSelect.addEventListener('change', loadConfig);
+
+      document.getElementById('addMethodBtn').addEventListener('click', () => {
+        const cfg = collectConfigFromForm();
+        cfg.methods.push({ id: '', label: '', enabled: true, flow: Object.keys(cfg.flows)[0] || 'default', match: [], timerSeconds: 900 });
+        renderConfig(cfg);
+      });
+
+      document.getElementById('addFlowBtn').addEventListener('click', () => {
+        const cfg = collectConfigFromForm();
+        const newId = prompt('Flow ID? (например: sbp_new)');
+        if (!newId) return;
+        cfg.flows[newId] = {
+          title: 'Оплата',
+          subtitle: 'Новый flow',
+          instructions: [],
+          showQr: false,
+          showInstructions: false,
+          showMethodBadge: false,
+          accentTheme: 'green',
+          deeplinkBank: 'none',
+        };
+        renderConfig(cfg);
+      });
+
+      document.getElementById('addGeoBtn').addEventListener('click', () => {
+        const cfg = collectConfigFromForm();
+        cfg.geoGroups.push({ id: '', label: '', methods: [] });
+        renderConfig(cfg);
+      });
+
+      methodsTableBody.addEventListener('click', (event) => {
+        const target = event.target;
+        if (target && target.dataset && target.dataset.action === 'remove-method') {
+          const row = target.closest('tr');
+          if (!row) return;
+          row.remove();
+          const cfg = collectConfigFromForm();
+          renderConfig(cfg);
+          return;
+        }
+        const tag = target && target.tagName ? target.tagName.toLowerCase() : '';
+        if (['input', 'select', 'textarea', 'button', 'label'].includes(tag)) {
+          return;
+        }
+        const row = target.closest('tr');
+        if (!row || !row.dataset || row.dataset.index === undefined) return;
+        selectedMethodIndex = Number(row.dataset.index);
+        renderMethods(currentConfig.methods || [], Object.keys(currentConfig.flows || {}));
+        renderPreviewForIndex(selectedMethodIndex);
+      });
+
+      flowsGrid.addEventListener('click', (event) => {
+        const target = event.target;
+        if (target && target.dataset && target.dataset.action === 'remove-flow') {
+          const card = target.closest('.flow-card');
+          if (!card) return;
+          card.remove();
+        }
+      });
+
+      geoList.addEventListener('click', (event) => {
+        const target = event.target;
+        if (target && target.dataset && target.dataset.action === 'remove-geo') {
+          const item = target.closest('.geo-item');
+          if (!item) return;
+          item.remove();
+        }
+      });
+
+      loadConfig();
+    </script>
+  </body>
+</html>

@@ -143,6 +143,45 @@
   }
 }
 
+.createdPaymentResult {
+  display: grid;
+  gap: 14px;
+
+  div {
+    display: grid;
+    gap: 8px;
+  }
+
+  span {
+    color: #6b7280;
+    font-size: 13px;
+  }
+
+  a,
+  button {
+    overflow-wrap: anywhere;
+  }
+
+  > div > button:not(:global(.ant-btn)) {
+    border: 0;
+    background: transparent;
+    color: #111827;
+    padding: 0;
+    font: inherit;
+    text-align: left;
+    cursor: pointer;
+
+    &:hover {
+      color: #c59a43;
+    }
+  }
+
+  p {
+    margin: 0;
+    color: #6b7280;
+  }
+}
+
 .callbackEditor {
   small {
     display: block;

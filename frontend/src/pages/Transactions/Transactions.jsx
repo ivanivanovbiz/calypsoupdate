@@ -22,19 +22,21 @@ const Transactions = () => {
       header: "Статус",
       accessor: "status",
       render: (val) => (
-        <span
-          className="dot"
-          style={{
-            backgroundColor: val === "completed" ? "green" : val === "pending" ? "orange" : "red",
-            borderRadius: "50%",
-            width: 15,
-            height: 15,
-            display: "inline-block",
-            marginRight: 8,
-          }}
-          title={statusLabelRu(val)}
-        />
-        {statusLabelRu(val)}
+        <>
+          <span
+            className="dot"
+            style={{
+              backgroundColor: val === "completed" ? "green" : ["pending", "checking"].includes(val) ? "orange" : "red",
+              borderRadius: "50%",
+              width: 15,
+              height: 15,
+              display: "inline-block",
+              marginRight: 8,
+            }}
+            title={statusLabelRu(val)}
+          />
+          {statusLabelRu(val)}
+        </>
       ),
     },
     {

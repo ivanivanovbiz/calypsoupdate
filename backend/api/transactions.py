@@ -345,6 +345,7 @@ class AllTransactionsView(APIView):
             "expires_at": payment.expires_at,
             "reject_reason": payment.reject_reason,
             "reason": payment.reject_reason,
+            "receipt_url": self._receipt_url(payment),
             "rate": str(payment.rate) if payment.rate is not None else None,
             "method": payment.method,
             "payment_request_id": str(payment.payment_id),
@@ -372,6 +373,16 @@ class AllTransactionsView(APIView):
             )
 
         return payload
+
+    def _receipt_url(self, payment):
+        receipt = getattr(payment, "receipt", None)
+        if not receipt:
+            return None
+        try:
+            request = getattr(self, "request", None)
+            return request.build_absolute_uri(receipt.url) if request else receipt.url
+        except Exception:
+            return None
 
     def _provider_rate_payload(self, partner_tx):
         if not partner_tx:

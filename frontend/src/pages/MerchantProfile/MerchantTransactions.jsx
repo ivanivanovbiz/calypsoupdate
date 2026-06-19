@@ -44,7 +44,22 @@ const CopyableId = ({ value }) => {
 
 const formatDate = (value) => (value ? new Date(value).toLocaleString() : "—");
 
-const statusOptions = ["", "pending", "rejected", "expired", "paid", "dispute"].map(makeStatusOption);
+const statusOptions = ["", "pending", "checking", "rejected", "expired", "paid", "dispute"].map(makeStatusOption);
+
+const getCreatedPaymentUrl = (response) =>
+  response?.url ||
+  response?.flow_url ||
+  response?.result?.url ||
+  response?.result?.flow_url ||
+  response?.result?.payment_request?.url ||
+  response?.result?.payment_request?.flow_url ||
+  "";
+
+const getCreatedPaymentId = (response) =>
+  response?.result?.payment_request?.id ||
+  response?.result?.id ||
+  response?.payment_id ||
+  "";
 
 const MerchantTransactions = () => {
   const { data: payments = [], isLoading: paymentsLoading } = useGetMyPaymentsQuery();
@@ -78,14 +93,48 @@ const MerchantTransactions = () => {
 
   const handleCreatePayment = async () => {
     const values = await createPaymentForm.validateFields();
-    await createTestPayment({
+    const response = await createTestPayment({
       orderId: values.order_id?.trim(),
       amount: values.amount,
       method: values.method,
     }).unwrap();
-    message.success("Платеж создан");
+    const paymentUrl = getCreatedPaymentUrl(response);
+    const paymentId = getCreatedPaymentId(response);
     createPaymentForm.resetFields();
     setIsCreatePaymentOpen(false);
+
+    Modal.success({
+      centered: true,
+      className: "app-antd-modal",
+      title: "Платеж создан",
+      content: (
+        <div className={classes.createdPaymentResult}>
+          {paymentId ? (
+            <div>
+              <span>ID Calypso</span>
+              <button type="button" onClick={() => copyText(paymentId)}>
+                {paymentId}
+              </button>
+            </div>
+          ) : null}
+          {paymentUrl ? (
+            <div>
+              <span>Ссылка на оплату</span>
+              <a href={paymentUrl} target="_blank" rel="noreferrer">
+                {paymentUrl}
+              </a>
+              <Button size="small" onClick={() => copyText(paymentUrl)}>
+                Скопировать ссылку
+              </Button>
+            </div>
+          ) : (
+            <p>Ссылка на оплату не пришла в ответе сервера.</p>
+          )}
+        </div>
+      ),
+      okText: "Готово",
+    });
+    message.success("Платеж создан");
   };
 
   const paymentCols = [

@@ -1,0 +1,195 @@
+<!DOCTYPE html>
+<html lang="ru">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Тест получения баланса кошелька</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            margin: 20px;
+            background-color: #f4f4f4;
+            color: #333;
+        }
+
+        .container {
+            background-color: #fff;
+            padding: 20px;
+            border-radius: 8px;
+            box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+            max-width: 600px;
+            margin: auto;
+        }
+
+        h1 {
+            color: #0056b3;
+        }
+
+        pre {
+            background-color: #e9e9e9;
+            padding: 15px;
+            border-radius: 5px;
+            white-space: pre-wrap;
+            word-wrap: break-word;
+        }
+
+        .status-message {
+            margin-top: 15px;
+            font-weight: bold;
+        }
+
+        .status-message.success {
+            color: green;
+        }
+
+        .status-message.error {
+            color: red;
+        }
+    </style>
+</head>
+
+<body>
+    <div class="container">
+        <h1>Тест получения баланса кошелька</h1>
+        <p>Этот тест пытается авторизоваться и получить баланс кошелька с вашего локального сервера.</p>
+        <button id="startButton" type="button">Запустить тест</button>
+        <div class="status-message" id="statusMessage"></div>
+        <h3>Результат:</h3>
+        <pre id="output"></pre>
+    </div>
+
+    <h2>Отправка TRX</h2>
+    <input type="text" id="recipient" placeholder="Адрес получателя">
+    <input type="number" id="amount" placeholder="Сумма в TRX">
+    <button onclick="sendCrypto()" type="button">Отправить</button>
+
+    <p id="sendResult"></p>
+
+    <script>
+        async function getWalletBalance(username, password) {
+            const loginUrl = 'http://127.0.0.1:8000/api/v1/users/token/';
+            const balanceUrl = 'http://127.0.0.1:8000/api/v1/wallet/balance/';
+            const outputElement = document.getElementById('output');
+            const statusMessageElement = document.getElementById('statusMessage');
+            
+            outputElement.textContent = 'Запуск теста...';
+            statusMessageElement.className = 'status-message'; // Сброс классов
+            
+            try {
+                // 1. Шаг: Авторизация и получение токена
+                statusMessageElement.textContent = 'Попытка авторизации...';
+                const loginResponse = await fetch(loginUrl, {
+                    method: 'POST',
+                    headers: {
+                        'Content-Type': 'application/json',
+                    },
+                    body: JSON.stringify({
+                        full_name: username,
+                        password: password
+                    }),
+                });
+                // console.log('\n\n\n\n\n\n\n\n\n\n\nloginResponse');
+                
+                // return
+                if (!loginResponse.ok) {
+                    const errorText = await loginResponse.text();
+                    throw new Error(`Ошибка авторизации: ${loginResponse.status} ${loginResponse.statusText} - ${errorText}`);
+                }
+
+                const loginData = await loginResponse.json();
+                console.log(loginData);
+
+                const token = loginData.access;
+                statusMessageElement.textContent = 'Токен успешно получен.';
+                outputElement.textContent = 'Токен: ' + token + '\n\n';
+                console.log(token);
+                localStorage.setItem('token', token)
+                statusMessageElement.textContent = 'Попытка запроса баланса...';
+                const balanceResponse = await fetch(balanceUrl, {
+                    method: 'GET',
+                    headers: {
+                        'Accept': 'application/json',
+                        'Authorization': `Bearer ${token}`,
+                    },
+                });
+
+                if (!balanceResponse.ok) {
+                    const errorText = await balanceResponse.text();
+                    throw new Error(`Ошибка запроса баланса: ${balanceResponse.status} ${balanceResponse.statusText} - ${errorText}`);
+                }
+
+                const balanceData = await balanceResponse.json();
+                statusMessageElement.textContent = 'Баланс успешно получен!';
+                statusMessageElement.classList.add('success');
+                outputElement.textContent += 'Баланс кошелька:\n' + JSON.stringify(balanceData, null, 2);
+                return balanceData;
+
+            } catch (error) {
+                
+                statusMessageElement.textContent = `Произошла ошибка: ${error.message}`;
+                statusMessageElement.classList.add('error');
+                outputElement.textContent += `\n\nОшибка: ${error.message}`;
+                console.error('Произошла ошибка:', error);
+            }
+        }
+
+        // Учетные данные
+        // const username = 'mm';
+        // const password = 'Vbwqk5NceO';
+
+
+        // const username = 'aktan_test';
+        // const password = '5yrUKuhP9S';
+
+
+        //  const username = 'zzzz';
+        // const password = 'R21Uo9s0vx';
+
+        const username = 'bezbak2';
+        const password = 'nTZSG2gc6r';
+
+
+
+
+        document.getElementById('startButton').addEventListener('click', (e) => {
+            // e.preventDefault()
+            getWalletBalance(username, password);
+        });
+
+
+        async function sendCrypto() {
+            const recipient = document.getElementById("recipient").value;
+            const amount = document.getElementById("amount").value;
+            console.log(recipient);
+            console.log(amount);
+
+            const response = await fetch("http://127.0.0.1:8000/api/v1/wallet/send/", {
+                method: "POST",
+                headers: {
+                    "Content-Type": "application/json",
+                    "Authorization": "Bearer " + localStorage.getItem("token")
+                },
+                body: JSON.stringify({
+                    recipient_address: recipient,
+                    amount: +amount
+                })
+            });
+
+            const data = await response.json();
+            document.getElementById("sendResult").innerText = JSON.stringify(data, null, 2);
+        }
+    </script>
+
+
+
+
+
+    <script>
+
+    </script>
+<!-- THS6EmCixtRjAppHKc3KPZ85NpJ6mmWfcT -->
+<!-- TZ7AYqD7yiZwzr9H3hBSMgX1NHFUMvHKsb -->
+</body>
+
+</html>

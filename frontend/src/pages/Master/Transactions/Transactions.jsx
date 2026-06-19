@@ -27,6 +27,7 @@ const SOURCE_OPTIONS = [
 const STATUS_OPTIONS = [
   "",
   "pending",
+  "checking",
   "processing",
   "confirmed",
   "completed",
@@ -41,6 +42,7 @@ const STATUS_OPTIONS = [
 
 const EDIT_STATUS_OPTIONS = [
   { value: "pending", label: "В процессе" },
+  { value: "checking", label: "На проверке" },
   { value: "paid", label: "Успешно" },
   { value: "expired", label: "Истек срок" },
   { value: "rejected", label: "Отменен" },
@@ -50,7 +52,8 @@ const EDIT_STATUS_OPTIONS = [
 const normalizeEditStatus = (status) => {
   const normalized = String(status || "").trim().toLowerCase();
   if (["confirmed", "completed", "success", "approved", "finished"].includes(normalized)) return "paid";
-  if (["created", "new", "process", "processing", "in_check"].includes(normalized)) return "pending";
+  if (["checking", "in_check"].includes(normalized)) return "checking";
+  if (["created", "new", "process", "processing"].includes(normalized)) return "pending";
   if (["canceled", "cancelled", "declined", "fail", "failed"].includes(normalized)) return "rejected";
   return normalized || "pending";
 };
@@ -216,7 +219,7 @@ const statusClassByValue = (status) => {
   if (["confirmed", "completed", "success", "paid", "approved"].includes(normalized)) {
     return styles.statusSuccess;
   }
-  if (["pending", "created", "new", "processing"].includes(normalized)) {
+  if (["pending", "checking", "created", "new", "processing"].includes(normalized)) {
     return styles.statusPending;
   }
   if (["rejected", "failed", "canceled", "cancelled", "declined"].includes(normalized)) {
@@ -701,6 +704,15 @@ const TransactionsMaster = () => {
             </Form.Item>
           </div>
         </Form>
+
+        <h3 className={styles.modalSectionTitle}>Чек клиента</h3>
+        {selectedTransaction?.receipt_url ? (
+          <a href={selectedTransaction.receipt_url} target="_blank" rel="noreferrer">
+            Открыть прикрепленный чек
+          </a>
+        ) : (
+          <div className={styles.state}>Чек не прикреплен</div>
+        )}
 
         <div className={styles.modalActions}>
           <Button onClick={handleResendCallback} loading={isSendingCallback}>

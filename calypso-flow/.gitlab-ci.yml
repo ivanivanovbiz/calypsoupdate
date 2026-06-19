@@ -1,0 +1,72 @@
+variables:
+  DOCKER_BUILDKIT: 1
+
+stages:
+  - build
+  - deploy
+
+############################################
+# Build template
+############################################
+.build_template: &build_template
+  image: docker:24
+  variables:
+    DOCKER_BUILDKIT: 1
+  before_script:
+    - echo "$DOCKER_PASSWORD" | docker login "$DOCKER_REGISTRY" -u "$DOCKER_USERNAME" --password-stdin
+  cache:
+    paths:
+      - node_modules/
+  tags:
+    - docker-run-admin
+
+############################################
+# Deploy template
+############################################
+.deploy_template: &deploy_template
+  stage: deploy
+  before_script:
+    - eval $(ssh-agent -s)
+    - echo "$SSH_PRIVATE_FLOW" | tr -d '\r' | ssh-add -
+    - mkdir -p ~/.ssh
+    - ssh-keyscan -H "$DEPLOY_SERVER" >> ~/.ssh/known_hosts
+  tags:
+    - shell-run-admin
+
+############################################
+# Build job
+# Reads .env from CI/CD variable FLOW_ENV
+############################################
+build-job:
+  <<: *build_template
+  stage: build
+  script:
+    - echo "Building Docker image for $CI_ENVIRONMENT_NAME"
+    - echo "$FLOW_ENV" > .env
+    - DOCKER_IMAGE="$DOCKER_REGISTRY/$SERVICE_NAME:$CI_COMMIT_REF_NAME-$CI_ENVIRONMENT_SLUG"
+    - docker build --pull --cache-from "$DOCKER_IMAGE":latest -t "$DOCKER_IMAGE" .
+    - docker push "$DOCKER_IMAGE"
+  only:
+    refs:
+      - main
+      - dev
+
+############################################
+# Deploy job
+# Uses DEPLOY_SERVER, DEPLOY_FOLDER from CI/CD variables
+############################################
+deploy-job:
+  <<: *deploy_template
+  script:
+    - DOCKER_IMAGE="$DOCKER_REGISTRY/$SERVICE_NAME:$CI_COMMIT_REF_NAME-$CI_ENVIRONMENT_SLUG"
+    - sed -i "s@IMAGE_NAME@$DOCKER_IMAGE@g" docker-compose.yml
+    - scp docker-compose.yml "$USER_RUN@$DEPLOY_SERVER:$DEPLOY_FOLDER/docker-compose.yml"
+    - ssh "$USER_RUN@$DEPLOY_SERVER" "echo '$DOCKER_PASSWORD' | docker login '$DOCKER_REGISTRY' -u '$DOCKER_USERNAME' --password-stdin && cd '$DEPLOY_FOLDER' && docker-compose down && docker-compose pull && docker-compose up -d --force-recreate"
+  only:
+    refs:
+      - main
+      - dev
+
+# To add per-environment pipelines, duplicate the build/deploy jobs
+# with different stage names, CI/CD variables, and branch rules.
+# See docs/DEPLOYMENT.md or BRANDING.md for details.
