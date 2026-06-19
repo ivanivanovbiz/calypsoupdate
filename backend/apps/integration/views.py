@@ -927,7 +927,12 @@ class BankDetailsExternalView(generics.GenericAPIView):
     @staticmethod
     def _merchant_requisite_ttl_minutes(merchant, method_setting: dict | None = None) -> int:
         try:
-            ttl = int((method_setting or {}).get("requisite_ttl_minutes") or getattr(merchant, "requisite_ttl_minutes", 15) or 15)
+            setting = method_setting or {}
+            timer_seconds = setting.get("timerSeconds") or setting.get("timer_seconds")
+            if timer_seconds:
+                ttl = int((Decimal(str(timer_seconds)) / Decimal("60")).to_integral_value(rounding=ROUND_HALF_UP))
+            else:
+                ttl = int(setting.get("requisite_ttl_minutes") or getattr(merchant, "requisite_ttl_minutes", 15) or 15)
         except (TypeError, ValueError):
             ttl = 15
         return min(max(ttl, 1), 1440)

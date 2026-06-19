@@ -411,10 +411,6 @@
         <h2>Глобальные настройки</h2>
         <div class="grid-2">
           <div>
-            <label>Таймер (секунды)</label>
-            <input id="timerSeconds" type="number" min="60" step="30" />
-          </div>
-          <div>
             <label>Описание ожидания</label>
             <input id="pendingDescription" type="text" />
           </div>
@@ -439,6 +435,7 @@
               <th>Flow</th>
               <th>Язык</th>
               <th>Match (method)</th>
+              <th>Таймер (сек)</th>
               <th></th>
             </tr>
           </thead>
@@ -477,7 +474,6 @@
       const envBadge = document.getElementById('envBadge');
       const statusEl = document.getElementById('status');
 
-      const timerSecondsEl = document.getElementById('timerSeconds');
       const warningTextEl = document.getElementById('warningText');
       const pendingDescriptionEl = document.getElementById('pendingDescription');
 
@@ -545,7 +541,6 @@
       }
 
       function collectConfigFromForm() {
-        const timerSeconds = Number(timerSecondsEl.value || 0) || 900;
         const warningText = warningTextEl.value || '';
         const pendingDescription = pendingDescriptionEl.value || '';
 
@@ -555,6 +550,7 @@
           const enabled = row.querySelector('[data-field="enabled"]').checked;
           const flow = row.querySelector('[data-field="flow"]').value.trim();
           const language = row.querySelector('[data-field="language"]')?.value.trim();
+          const timerSecondsValue = Number(row.querySelector('[data-field="timerSeconds"]')?.value || 0);
           const match = normalizeList(row.querySelector('[data-field="match"]').value || '');
           return {
             id,
@@ -563,6 +559,7 @@
             flow,
             match,
             ...(language ? { language } : {}),
+            ...(timerSecondsValue ? { timerSeconds: timerSecondsValue } : {}),
           };
         });
 
@@ -596,7 +593,6 @@
             .split('\n')
             .map((line) => line.trim())
             .filter(Boolean);
-          const flowTimerSecondsValue = Number(card.querySelector('[data-field="flowTimerSeconds"]').value || 0);
           flows[id] = {
             title: card.querySelector('[data-field="title"]').value,
             subtitle: card.querySelector('[data-field="subtitle"]').value,
@@ -606,7 +602,6 @@
             showMethodBadge: card.querySelector('[data-field="showMethodBadge"]').checked,
             accentTheme: card.querySelector('[data-field="accentTheme"]').value,
             deeplinkBank: card.querySelector('[data-field="deeplinkBank"]').value,
-            ...(flowTimerSecondsValue ? { timerSeconds: flowTimerSecondsValue } : {}),
             blocks,
             texts,
           };
@@ -621,7 +616,6 @@
         });
 
         return {
-          timerSeconds,
           warningText,
           pendingDescription,
           methods,
@@ -649,6 +643,7 @@
                 </select>
               </td>
               <td><input data-field="match" value="${(m.match || []).join(', ')}" /></td>
+              <td><input data-field="timerSeconds" type="number" min="60" step="30" value="${m.timerSeconds || ''}" placeholder="900" /></td>
               <td><button class="danger" data-action="remove-method">Удалить</button></td>
             </tr>
           `
@@ -725,10 +720,6 @@
                       .map((opt) => `<option value="${opt.value}" ${deeplinkValue === opt.value ? 'selected' : ''}>${opt.label}</option>`)
                       .join('')}
                   </select>
-                </div>
-                <div class="row">
-                  <label>Время на оплату (сек)</label>
-                  <input data-field="flowTimerSeconds" type="number" min="60" step="30" value="${flow.timerSeconds || ''}" placeholder="по умолчанию" />
                 </div>
                 <details class="details" open>
                   <summary>Блоки</summary>
@@ -840,7 +831,6 @@
       function renderConfig(config) {
         currentConfig = config;
         envBadge.textContent = envSelect.value;
-        timerSecondsEl.value = config.timerSeconds || 900;
         warningTextEl.value = config.warningText || '';
         pendingDescriptionEl.value = config.pendingDescription || '';
 
@@ -881,7 +871,7 @@
         const accent = flow.accentTheme || 'green';
         const amount = '12 345';
         const currency = '₽';
-        const timerSeconds = Number(flow.timerSeconds || 0) || currentConfig.timerSeconds || 900;
+        const timerSeconds = Number(method.timerSeconds || 0) || Number(flow.timerSeconds || 0) || currentConfig.timerSeconds || 900;
         const timer = formatTimer(timerSeconds);
         const warningText = flow.texts?.warningText || currentConfig.warningText || 'Переводите только указанную сумму, иначе платёж может не зачислиться.';
         const instructions = flow.instructions || [];
@@ -1003,7 +993,7 @@
 
       document.getElementById('addMethodBtn').addEventListener('click', () => {
         const cfg = collectConfigFromForm();
-        cfg.methods.push({ id: '', label: '', enabled: true, flow: Object.keys(cfg.flows)[0] || 'default', match: [] });
+        cfg.methods.push({ id: '', label: '', enabled: true, flow: Object.keys(cfg.flows)[0] || 'default', match: [], timerSeconds: 900 });
         renderConfig(cfg);
       });
 

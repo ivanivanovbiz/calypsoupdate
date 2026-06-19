@@ -187,6 +187,17 @@ function normalizeBankCode(nameOrCode: string | number | undefined | null): stri
   return raw;
 }
 
+function isPlainObject(value: unknown): value is Record<string, any> {
+  return Boolean(value) && typeof value === 'object' && !Array.isArray(value);
+}
+
+function firstPresent(...values: unknown[]): unknown {
+  for (const value of values) {
+    if (value !== undefined && value !== null && value !== '') return value;
+  }
+  return '';
+}
+
 function resolveProviderMethod(raw: any, address: string): string {
   const explicit =
     raw.method ??
@@ -248,46 +259,97 @@ export function adaptOrderData(raw: any): OrderData {
   const calypsoPayload = raw?.result && raw.result.payment_id ? raw.result : raw;
   if (calypsoPayload && typeof calypsoPayload.payment_id !== 'undefined') {
     const state = normalizeCalypsoState(calypsoPayload.status);
-    const bankDetails = calypsoPayload.bank_details ?? calypsoPayload.bankDetails ?? {};
-    const number =
-      calypsoPayload.number ??
-      calypsoPayload.address ??
-      calypsoPayload.requisite ??
-      bankDetails.card_number ??
-      bankDetails.phone_number ??
-      bankDetails.account_number ??
-      '';
-    const bankName =
-      calypsoPayload.bank_name ??
-      calypsoPayload.bankName ??
-      bankDetails.bank_name ??
-      bankDetails.bankName ??
-      '';
-    const recipient =
-      calypsoPayload.recipient ??
-      calypsoPayload.name ??
-      bankDetails.full_name ??
-      bankDetails.recipient ??
-      '';
+    const externalDetails = isPlainObject(calypsoPayload.external_bank_details)
+      ? calypsoPayload.external_bank_details
+      : isPlainObject(calypsoPayload.externalBankDetails)
+        ? calypsoPayload.externalBankDetails
+        : {};
+    const bankDetails = isPlainObject(calypsoPayload.bank_details)
+      ? calypsoPayload.bank_details
+      : isPlainObject(calypsoPayload.bankDetails)
+        ? calypsoPayload.bankDetails
+        : {};
+    const number = firstPresent(
+      externalDetails.address,
+      externalDetails.card_number,
+      externalDetails.cardNumber,
+      externalDetails.phone_number,
+      externalDetails.phone,
+      externalDetails.requisite,
+      externalDetails.account_number,
+      externalDetails.accountNumber,
+      calypsoPayload.number,
+      calypsoPayload.address,
+      calypsoPayload.requisite,
+      bankDetails.card_number,
+      bankDetails.cardNumber,
+      bankDetails.phone_number,
+      bankDetails.phone,
+      bankDetails.account_number,
+      bankDetails.accountNumber
+    );
+    const bankName = firstPresent(
+      externalDetails.bankName,
+      externalDetails.bank_name,
+      externalDetails.bank,
+      calypsoPayload.bank_name,
+      calypsoPayload.bankName,
+      calypsoPayload.bank,
+      bankDetails.bank_name,
+      bankDetails.bankName,
+      bankDetails.bank
+    );
+    const recipient = firstPresent(
+      externalDetails.recipient,
+      externalDetails.recipient_name,
+      externalDetails.recipientName,
+      externalDetails.full_name,
+      externalDetails.fullName,
+      externalDetails.holder,
+      externalDetails.holder_name,
+      externalDetails.holderName,
+      calypsoPayload.recipient,
+      calypsoPayload.name,
+      bankDetails.full_name,
+      bankDetails.fullName,
+      bankDetails.recipient,
+      bankDetails.recipientName
+    );
+    const method = String(firstPresent(externalDetails.method, calypsoPayload.method, 'payment'));
+    const deeplink = firstPresent(
+      externalDetails.deeplink,
+      externalDetails.deep_link,
+      externalDetails.dlink,
+      externalDetails.tpay_link,
+      externalDetails.tinkoff_pay_link,
+      calypsoPayload.deeplink,
+      calypsoPayload.deep_link
+    );
+    const expiredAt = firstPresent(
+      externalDetails.expired_at,
+      externalDetails.expires_at,
+      calypsoPayload.expires_at,
+      calypsoPayload.expired_at
+    );
 
     return {
       order_id: String(calypsoPayload.payment_id),
       external_id: String(calypsoPayload.merchant_order_id ?? calypsoPayload.payment_id),
-      amount: String(calypsoPayload.amount ?? ''),
-      number: String(number ?? ''),
-      name: String(recipient ?? ''),
+      amount: String(firstPresent(externalDetails.amount, calypsoPayload.amount)),
+      number: String(number),
+      name: String(recipient),
       currency: String(calypsoPayload.currency ?? 'RUB'),
-      method: String(calypsoPayload.method ?? 'payment'),
-      methodCode: calypsoPayload.method ? String(calypsoPayload.method) : undefined,
+      method,
+      methodCode: method || undefined,
       ps: calypsoPayload.ps,
-      bankName: String(bankName ?? ''),
-      bankCode: String(calypsoPayload.bank_code ?? calypsoPayload.bank ?? ''),
+      bankName: String(bankName),
+      bankCode: normalizeBankCode(firstPresent(externalDetails.bankCode, externalDetails.bank_code, externalDetails.bank, calypsoPayload.bank_code, calypsoPayload.bank) as string),
       senderBank: calypsoPayload.sender_bank ?? undefined,
       senderBankName: calypsoPayload.sender_bank_name ?? '',
       senderBankLogo: '',
       senderBankMemberId: undefined,
       created_at: calypsoPayload.created_at ?? '',
-      expired_at: calypsoPayload.expires_at ?? calypsoPayload.expired_at ?? undefined,
+      expired_at: expiredAt ? String(expiredAt) : undefined,
       state,
       status: String(calypsoPayload.status ?? state),
       message: calypsoPayload.description ?? calypsoPayload.message ?? '',
@@ -296,7 +358,7 @@ export function adaptOrderData(raw: any): OrderData {
       logo_url: '',
       check_required: false,
       redirectUrl: undefined,
-      deeplink: calypsoPayload.deeplink ?? calypsoPayload.deep_link ?? undefined,
+      deeplink: deeplink ? String(deeplink) : undefined,
       invoice: undefined,
     };
   }

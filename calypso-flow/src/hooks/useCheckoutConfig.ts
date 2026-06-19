@@ -35,6 +35,7 @@ export type CheckoutMethodConfig = {
   flow?: string;
   match?: string[];
   language?: string;
+  timerSeconds?: number;
 };
 
 export type CheckoutConfig = {

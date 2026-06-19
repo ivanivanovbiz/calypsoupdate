@@ -214,7 +214,6 @@ const OrderPageWrapper = () => {
     return <EnterCodePage orderId={orderData.order_id} otp={otpData} />;
   }
 
-  const timerSeconds = checkoutConfig?.timerSeconds ?? 900;
   const isRu = (i18n.language || "").toLowerCase().startsWith("ru");
   const warningText =
     (isRu ? checkoutConfig?.warningText : undefined) ??
@@ -232,6 +231,23 @@ const OrderPageWrapper = () => {
     if (state !== "pending") return state;
     if (fileUploaded && !hasUserConfirmed) return "active";
     return state;
+  };
+  const getTimerMeta = (flow?: { timerSeconds?: number }, fallbackExpiresAt?: string | null) => {
+    const methodTimer = Number(methodConfig?.timerSeconds || 0);
+    const flowTimer = Number(flow?.timerSeconds || 0);
+    const globalTimer = Number(checkoutConfig?.timerSeconds || 0);
+    const seconds = methodTimer || flowTimer || globalTimer || 900;
+    const hasConfiguredTimer = methodTimer > 0 || flowTimer > 0;
+    const createdAtMs = Date.parse(orderData.created_at || "");
+    const configuredExpiresAt =
+      hasConfiguredTimer && !Number.isNaN(createdAtMs)
+        ? new Date(createdAtMs + seconds * 1000).toISOString()
+        : null;
+
+    return {
+      seconds,
+      expiresAt: configuredExpiresAt ?? fallbackExpiresAt ?? null,
+    };
   };
 
   const forcedFlow = methodConfig && methodConfig.enabled === false ? undefined : methodConfig?.flow;
@@ -330,6 +346,7 @@ const OrderPageWrapper = () => {
     const bankLogoUrl = getBankLogoUrl();
     const phoneDisplay = formatPhoneNumberHuman(orderData.number ?? "");
     const flow = checkoutConfig?.flows?.sbp;
+    const timerMeta = getTimerMeta(flow, display.expiredAt ?? null);
   const flowBlocks = flow?.blocks
     ?.filter((b) => b.enabled !== false)
     .map((b) => b.id)
@@ -363,8 +380,8 @@ const OrderPageWrapper = () => {
             amount={display.amount}
             currency={display.currency}
             paymentMethod={pickText(isRu ? flowTexts?.methodBadgeLabel : undefined, t("paymentView.methods.sbp", "СБП"))}
-            expiresAt={display.expiredAt ?? null}
-            expiresInSeconds={timerSeconds}
+            expiresAt={timerMeta.expiresAt}
+            expiresInSeconds={timerMeta.seconds}
             infoRows={[
               { label: pickText(isRu ? flowTexts?.infoPrimaryLabel : undefined, t("paymentView.info.phone", "Номер телефона")), value: phoneDisplay || display.cardNumber, copyable: true, emphasis: true, logoUrl: "/assets/banks/sbp.svg", logoAlt: "СБП" },
               { label: pickText(isRu ? flowTexts?.infoBankLabel : undefined, t("paymentView.info.bank", "Банк")), value: display.bankName, emphasis: true, logoUrl: bankLogoUrl, logoAlt: display.bankName },
@@ -409,6 +426,7 @@ const OrderPageWrapper = () => {
     );
     const bankLogoUrl = getBankLogoUrl();
     const flow = checkoutConfig?.flows?.c2c;
+    const timerMeta = getTimerMeta(flow, display.expiredAt ?? null);
     const flowBlocks = flow?.blocks
       ?.filter((b) => b.enabled !== false)
       .map((b) => b.id)
@@ -442,8 +460,8 @@ const OrderPageWrapper = () => {
             amount={display.amount}
             currency={display.currency}
             paymentMethod={pickText(isRu ? flowTexts?.methodBadgeLabel : undefined, t("paymentView.methods.cardTransfer", "Перевод по номеру карты"))}
-            expiresAt={display.expiredAt ?? null}
-            expiresInSeconds={timerSeconds}
+            expiresAt={timerMeta.expiresAt}
+            expiresInSeconds={timerMeta.seconds}
             infoRows={[
               { label: pickText(isRu ? flowTexts?.infoPrimaryLabel : undefined, t("paymentView.info.cardNumber", "Номер карты")), value: display.cardNumber, copyable: true, emphasis: true },
               { label: pickText(isRu ? flowTexts?.infoBankLabel : undefined, t("paymentView.info.bank", "Банк")), value: display.bankName, emphasis: true, logoUrl: bankLogoUrl, logoAlt: display.bankName },
@@ -488,6 +506,7 @@ const OrderPageWrapper = () => {
     );
     const bankLogoUrl = getBankLogoUrl();
     const flow = checkoutConfig?.flows?.[forcedFlow || ""] || {};
+    const timerMeta = getTimerMeta(flow, display.expiredAt ?? null);
     const rawNumber = orderData.number ?? "";
     const isPhone = isPhoneNumberLike(rawNumber);
     const qrCandidate = flow.showQr ? (orderData.number ?? orderData.redirectUrl ?? "").trim() : "";
@@ -532,8 +551,8 @@ const OrderPageWrapper = () => {
             currency={display.currency}
             paymentMethod={pickText(isRu ? flowTexts?.methodBadgeLabel : undefined, isRu ? methodConfig?.label : undefined, t("paymentView.methods.bankTransfer", "Банковский перевод"))}
             qrValue={qrValue}
-            expiresAt={display.expiredAt ?? null}
-            expiresInSeconds={timerSeconds}
+            expiresAt={timerMeta.expiresAt}
+            expiresInSeconds={timerMeta.seconds}
             infoRows={[
               ...(flow.showQr && !isPhone
                 ? []
